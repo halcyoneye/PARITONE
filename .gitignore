@@ -14,8 +14,5 @@ release/
 /.design-fix-*/
 /verification/
 
-# Licensed promo assets and rendered media are delivered separately.
-/tools/promo/studio/fonts/
-/tools/promo/studio/plates/
-/tools/promo/studio/out/
-/tools/promo/records/**/*.mp4
+# Keep local promotional production work outside the application repository.
+/tools/promo/

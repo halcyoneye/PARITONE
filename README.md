@@ -112,7 +112,6 @@ Storage, LUT and engine revisions are independent of the application version. Ru
 | [`desktop/`](desktop/) · [`native/`](native/) | Electron 宿主、桌面图像处理、Windows 原生组件。<br>Electron host, desktop image processing, and native Windows components. |
 | [`public/`](public/) · [`content/`](content/) | 品牌、字体、图标、示例照片与参考档案。<br>Brand assets, fonts, icons, sample photos, and the reference library. |
 | [`scripts/`](scripts/) | 构建、打包、自动测试和桌面回归。<br>Build, packaging, automated tests, and desktop regression checks. |
-| [宣传工程 / Promo tools](tools/promo/studio/README.md) | 宣传制作源码和素材要求，不属于桌面应用。<br>Promo production sources and asset requirements, separate from the desktop app. |
 
 [参与开发 / Contributing](CONTRIBUTING.md) · [安全反馈 / Security](SECURITY.md) · [素材来源 / Attribution](docs/asset-inventory.md)
 

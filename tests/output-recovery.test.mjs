@@ -1,11 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, readdir, readFile, writeFile, link, unlink } from 'node:fs/promises';
+import { mkdtemp, mkdir, readdir, readFile, writeFile, link } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { digest, readLedger, recoverTasks } from '../desktop/task-ledger.mjs';
 import { reserveStage, ownedStage } from '../desktop/output-group.mjs';
-import { samplePaths, writeSample } from '../tools/promo/studio/sample-output.mjs';
 
 const fresh = () => mkdtemp(join(tmpdir(),'paritone-recovery-'));
 const task = {id:'test',mode:'fixed',spec:{format:'png'},output:'directory',state:'paused',items:[]};
@@ -63,13 +62,4 @@ test('missing output requeues success; unverifiable and modified outputs stay in
     }
     assert.equal(await readFile(output+'.partial','utf8'),'stranger');
   }
-});
-
-test('promo sample preflight checks every name and exclusive write catches late collisions', async () => {
-  const dir=await fresh(), [a,b]=await samplePaths(dir,[1,2],'png');
-  await writeSample(b,'old'); await assert.rejects(samplePaths(dir,[1,2],'png'),/exists/);
-  assert.deepEqual(await readdir(dir),['f0002.png']); await unlink(b);
-  await samplePaths(dir,[1,2],'png'); await writeFile(a,'raced');
-  await assert.rejects(writeSample(a,'new'),{code:'EEXIST'});
-  assert.equal(await readFile(a,'utf8'),'raced');
 });

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {writeFile,readFile,mkdtemp,readdir,mkdir} from 'node:fs/promises';
+import {writeFile,readFile,mkdtemp,readdir} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
@@ -10,7 +10,6 @@ import {DATABASE_VERSION} from '../src/core/project-repository.ts';
 import {build} from 'esbuild';
 import {RAW_DEFAULTS} from '../desktop/raw-settings.mjs';
 import {registerHooks} from 'node:module';
-import {verifyMaterials} from '../tools/promo/studio/materials.mjs';
 import {spawnSync} from 'node:child_process';
 test('Windows packaging invokes the actual identity verifier, including paths with spaces', {skip:process.platform!=='win32'},async()=>{
  const script=await readFile(new URL('../scripts/pack-desktop.ps1',import.meta.url),'utf8');
@@ -27,12 +26,6 @@ test('preflight distinguishes unsupported links, permission, disk full and colli
  try{const {checkOutputDirectory}=await import('../desktop/output-group.mjs?probe');for(const [code,msg] of [['ENOTSUP',/不支持硬链接/],['EACCES',/权限不足/],['ENOSPC',/磁盘空间不足/],['EEXIST',/名称已存在/]]){
    globalThis.__linkFailure=code;await assert.rejects(checkOutputDirectory(dir),msg);assert.deepEqual(await readdir(dir),['keep']);
  }assert.equal(await readFile(join(dir,'keep'),'utf8'),'untouched');}finally{hook.deregister();delete globalThis.__linkFailure;}
-});
-test('promo preflight rejects missing and same-length substituted assets',async()=>{
- const dir=await mkdtemp(join(tmpdir(),'materials-fault-'));const manifest=JSON.parse(await readFile(new URL('../tools/promo/studio/materials.json',import.meta.url)));
- const first=manifest.files.find(x=>x.role==='render');const path=join(dir,first.path);
- await assert.rejects(verifyMaterials(dir),e=>e.code==='ENOENT'&&e.path===path);
- await mkdir(join(path,'..'),{recursive:true});await writeFile(path,Buffer.alloc(first.bytes));await assert.rejects(verifyMaterials(dir),/Material hash changed/);
 });
 test('snapshot owns independent bytes; changed and cancelled inputs never leave a partial',async()=>{
  const dir=await mkdtemp(join(tmpdir(),'batch-freeze-')),path=join(dir,'original');await writeFile(path,'red');
