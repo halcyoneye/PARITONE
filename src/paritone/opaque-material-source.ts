@@ -1,4 +1,4 @@
-// Directly extracted from D:/DSH_work/opaque-projects/index.html
+// Directly extracted from the OPAQUE project's index.html.
 // SHA-256: e5ed48c31a1589ba73ab97360c240a06a30afaba7f76fa003a76e175992c2828
 // Shader bodies are verbatim. Factory arguments only adapt uniforms to a DOM cover.
 import { ShaderMaterial, Vector2, CanvasTexture, LinearFilter } from "three";
