@@ -1,0 +1,109 @@
+{
+  "project": "PhotoCraft",
+  "package": "photocraft-raw",
+  "version": "0.23.1",
+  "source": "https://github.com/storytold/photocraft",
+  "license": "MIT OR Apache-2.0",
+  "sourceFiles": [
+    {
+      "path": "src/cameras.rs",
+      "sha256": "bde8e13af89aa80ee454eabd3a7308375cd59ff083500d48bc1e7b93ea782cbe"
+    },
+    {
+      "path": "src/color.rs",
+      "sha256": "51d1fec1d35e8872a6deb6bad843b26447fbb3ee74e6ea09a129125e354637c7"
+    },
+    {
+      "path": "src/demosaic.rs",
+      "sha256": "2be8d0af7bded6190213f724ce8447d0e794c186a0165f27cf1eed0833d20e10"
+    },
+    {
+      "path": "src/develop.rs",
+      "sha256": "bfd1fd8af1728b2088b97f5aafde2a3ea9bc4659857cb07b0dcba4bcbc3b8833"
+    },
+    {
+      "path": "src/error.rs",
+      "sha256": "4eb2aedc92c3fd7ab5c9d553a9a50ceb2aec27119429ea32a52cadba9e84e269"
+    },
+    {
+      "path": "src/lib.rs",
+      "sha256": "b74e8cba49f5ecc224f8f9da8539a927e7f6456d83472bd39445aad326bc6ce3"
+    },
+    {
+      "path": "src/look.rs",
+      "sha256": "9c5354077f07ec896fe853de4f0acb4c1eca545083a5c0649c0c40f1f74ec482"
+    },
+    {
+      "path": "src/nefc/tests.rs",
+      "sha256": "9c00e0527ddca4244ad58ad1f4fb55c41b26fae3b674fe69aec00dbf94f30f08"
+    },
+    {
+      "path": "src/opcodes.rs",
+      "sha256": "4fe36bb77a43d92c20dba15d2a2cb13eb929ac269af0d17629e971e9078e46f8"
+    },
+    {
+      "path": "src/par.rs",
+      "sha256": "a4bef37ee747f22b0e01f19f17f5a3d98cef1e8fb1673db244fce2b45d00f98a"
+    },
+    {
+      "path": "src/saturation.rs",
+      "sha256": "cc5130a72e9a3f5fc9e8dd324b83f3970152673dc84ae0084c6070363671176f"
+    },
+    {
+      "path": "src/sensor.rs",
+      "sha256": "24ef7d049ac915bb81a4648add2279310d28f993d63173b62060af20e3913dc3"
+    },
+    {
+      "path": "src/shared.rs",
+      "sha256": "a41d4627c28b46d2f2962b91d45da1465d572bb57e1ac71a3334c6aae07c78f6"
+    },
+    {
+      "path": "src/testgen/canon.rs",
+      "sha256": "7dfb63c1ccbb3f3125e1dd8b5de6c7a9ef18f5c668ec0216eca1d5481467bf7e"
+    },
+    {
+      "path": "src/testgen/dng.rs",
+      "sha256": "e6585e6f5b17feb86f4efbf49442b19de2e5f43bd7c266f8ebc67c0b74fe3a72"
+    },
+    {
+      "path": "src/testgen/hasselblad.rs",
+      "sha256": "c8a89ee50d06b2e7a759804d729dbdc598acdfeb0adbe01cc188a5bd40d58b1f"
+    },
+    {
+      "path": "src/testgen/lj92.rs",
+      "sha256": "fecbe45f7c77d7b1935a15eb993bcdde82d5ded8def73226fd506d206f355203"
+    },
+    {
+      "path": "src/testgen/orf.rs",
+      "sha256": "f625ca35beef2069b42f7ec7ac1aff826c80eeea8e465fbfafd706c9c9caf7bb"
+    },
+    {
+      "path": "src/testgen/raf.rs",
+      "sha256": "b8fb23cfd63521243985c40a7a730983a772a2ff7ec79e0a47578b675f5992cb"
+    },
+    {
+      "path": "src/testgen/rw2.rs",
+      "sha256": "dc376ef8c4a0ad34c4f75e3e8c3c791353952060a5be98460738f82a78783cca"
+    },
+    {
+      "path": "src/testgen/tiff.rs",
+      "sha256": "6ce4c1a8fe80527e1b0782de9bd7439fa383b43c37a49400c01e6c84346e0dca"
+    },
+    {
+      "path": "src/testgen.rs",
+      "sha256": "b071991594ed315a58155e2dd6620b5a830e38ae0e43e801150e6c816b40f829"
+    },
+    {
+      "path": "src/tone/tables.rs",
+      "sha256": "7a6235d85ffe87fa09f0fd47af8dbb1f1bdd2834d63b47996138d64c8e5b3f7b"
+    },
+    {
+      "path": "src/tone.rs",
+      "sha256": "f2943c094b4143fc2dcceee49e092466b87e2db95a8ca88d578522a4b3d2efe7"
+    }
+  ],
+  "adaptations": [
+    "Standalone Cargo manifest replaces workspace inheritance and excludes editor dev-dependencies",
+    "lib.rs exposes resolved white-balance gains through existing resolve_neutral; see PARITONE_ADAPTATION marker"
+  ]
+}

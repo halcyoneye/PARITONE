@@ -1,0 +1,187 @@
+@import "./yzrt-glass-upstream.css";
+
+:root {
+  --glass-button-radius: 12px;
+  --glass-hover-in: 180ms;
+  --glass-hover-out: 120ms;
+  --glass-hover-ease: cubic-bezier(.16, 1, .3, 1);
+}
+
+/* One face for buttons, pickers and the moving selection. */
+[data-yzrt-glass] { position: relative; }
+.yzrt-glass-shell {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: inherit;
+  z-index: -1;
+  pointer-events: none;
+}
+select[data-yzrt-glass] .yzrt-glass-shell { border-radius: var(--glass-button-radius); }
+.yzrt-glass-shell > .yzrt-glass-fx {
+  position: absolute;
+  display: block;
+  inset: 0;
+  border-radius: inherit;
+  filter: none;
+}
+.yzrt-glass-shell .yzrt-glass-fx > .box {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: inherit;
+  filter: none;
+  backdrop-filter: blur(1.25px);
+  box-shadow: inset 0 2px 1px -1px rgb(255 255 255 / .48),
+    inset 0 -2px 1px -1px rgb(47 43 54 / .14),
+    inset 0 0 0 1px rgb(47 43 54 / .12), 0 1px 2px rgb(31 26 38 / .10);
+}
+.yzrt-glass-shell .box::before { content: none; }
+.liquid-selection[data-glass-moving] .yzrt-glass-fx > .box { backdrop-filter: none; }
+.yzrt-glass-shell .box::after {
+  /* Retain the upstream 45deg glints, but confine them to a 1px rim. */
+  box-sizing: border-box;
+  inset: 0;
+  width: auto;
+  height: auto;
+  padding: 1px;
+  border-radius: inherit;
+  filter: none;
+  opacity: var(--glass-rim-light, .55);
+  transition: opacity var(--glass-hover-time, var(--glass-hover-out)) var(--glass-hover-ease);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+.yzrt-glass-shell > .yzrt-glass-fx::after {
+  /* Only the bevel catches this light. Keep the centre and the label clear. */
+  position: absolute;
+  z-index: 502;
+  inset: 0;
+  box-sizing: border-box;
+  padding: 2px;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse 70% 85% at var(--glass-hit-x, 22%) var(--glass-hit-y, 5%),
+      rgb(255 255 255 / .98), rgb(249 253 255 / .65) 28%, transparent 100%),
+    radial-gradient(ellipse 68% 85% at calc(100% - var(--glass-hit-x, 22%)) calc(100% - var(--glass-hit-y, 5%)),
+      rgb(23 30 44 / .72), rgb(30 39 53 / .40) 30%, transparent 100%);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: var(--glass-bevel-light, 0);
+  transition: opacity var(--glass-hover-time, var(--glass-hover-out)) var(--glass-hover-ease);
+  content: "";
+}
+
+[data-yzrt-glass]:not(:is(:disabled, [aria-disabled="true"], [aria-busy="true"])):is(:hover, :focus-visible, :active, [data-caption-visual], :open)
+  > :is(.yzrt-glass-shell, .yzrt-picker-face),
+[data-liquid-selection-ready]:not([data-liquid-selection="nav"]):has(> button:is([aria-selected="true"], [aria-pressed="true"]):not(:is(:disabled, [aria-disabled="true"], [aria-busy="true"])):is(:hover, :focus-visible))
+  > .liquid-selection:not([data-glass-moving]) > .yzrt-glass-shell {
+  --glass-hover-time: var(--glass-hover-in);
+  --glass-rim-light: .76;
+  --glass-bevel-light: 1;
+}
+.liquid-selection[data-glass-moving] .yzrt-glass-fx::after { transition: none; }
+
+.app-header button > .yzrt-glass-shell {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--glass-hover-out) ease-in, visibility 0s var(--glass-hover-out);
+}
+.app-header button:not(:is(:disabled, [aria-disabled="true"])):is(:hover, :active, :focus-visible, [data-caption-visual]) > .yzrt-glass-shell {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--glass-hover-in) var(--glass-hover-ease);
+}
+
+html[data-reduced="true"], html[data-motion="reduced"] {
+  --glass-hover-in: 0ms;
+  --glass-hover-out: 0ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --glass-hover-in: 0ms; --glass-hover-out: 0ms; }
+}
+
+@layer paritone-control-glass {
+  body [data-yzrt-glass] {
+    isolation: isolate !important;
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    text-shadow: none !important;
+  }
+  body button.yzrt-picker-face {
+    display: contents !important;
+  }
+  body :is(button:not(.reference-slot), select, a.pill)[data-yzrt-glass] {
+    border-radius: var(--glass-button-radius) !important;
+  }
+  body :is(button, select)[data-yzrt-glass]:is(:disabled,[aria-disabled="true"]) {
+    opacity: 1 !important;
+    color: var(--muted) !important;
+  }
+  body [data-yzrt-glass]:focus-visible {
+    outline: 2px solid var(--focus-ring) !important;
+    outline-offset: 2px !important;
+  }
+  body button[data-yzrt-glass]:is([aria-pressed="true"], [aria-selected="true"], [aria-current="step"]):not([data-liquid-selection-ready] > button) > .yzrt-glass-shell::after {
+    position: absolute;
+    inset: auto 0 3px;
+    width: 12px;
+    height: 2px;
+    margin-inline: auto;
+    border-radius: 2px;
+    background: var(--action-primary);
+    content: "";
+  }
+  body :is(.segmented, .recipe-tabs, .og-modes, .og-compare-tabs) {
+    background: transparent !important;
+    box-shadow: none !important;
+    border-color: transparent !important;
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    body [data-yzrt-glass] {
+      background: var(--surface-raised) !important;
+      box-shadow: inset 0 0 0 1px var(--control-edge) !important;
+      border-color: var(--control-edge) !important;
+    }
+  }
+  @media (forced-colors: active) {
+    body [data-yzrt-glass] {
+      background: ButtonFace !important;
+      color: ButtonText !important;
+      border-color: ButtonText !important;
+      box-shadow: none !important;
+    }
+    body [data-yzrt-glass]:focus-visible { outline-color: Highlight !important; }
+    body [data-yzrt-glass]:disabled { color: GrayText !important; }
+  }
+  @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+    .yzrt-glass-shell { display: none !important; }
+    body button[data-yzrt-glass]:is([aria-pressed="true"], [aria-selected="true"], [aria-current="step"]):not([data-liquid-selection-ready] > button):not(:focus-visible) {
+      outline: 1px solid var(--action-primary) !important;
+      outline-offset: -3px !important;
+    }
+  }
+
+  /* The header paints its actions only on interaction; nothing frames the brand. */
+  body .app-header button.brand,
+  body .app-header button[data-yzrt-glass]:not(:is(:hover, :active, :focus-visible, [data-caption-visual])) {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+  body [data-liquid-selection-ready]:not([data-liquid-selection="nav"]) > button[data-yzrt-glass] {
+    isolation: auto !important;
+  }
+  @media (prefers-reduced-transparency: reduce) and (forced-colors: none) {
+    body [data-liquid-selection-ready]:not([data-liquid-selection="nav"]) > button[data-yzrt-glass] {
+      background: transparent !important;
+      border-color: transparent !important;
+      box-shadow: none !important;
+    }
+  }
+}

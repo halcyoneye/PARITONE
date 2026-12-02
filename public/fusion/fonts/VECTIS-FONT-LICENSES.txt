@@ -1,0 +1,15 @@
+Vectis offline font notices
+========================================
+
+Helvetica Neue Light
+- File: src/assets/fonts/helvetica-neue-light.woff2
+- Source: https://db.onlinewebfonts.com/c/0e6de1ec911a2e267ff136bbdd384a44
+- License: CC BY 4.0, as stated by OnlineWebFonts for this font file.
+- Helvetica is a trademark of its respective owner. This package uses the
+  webfont file provided by OnlineWebFonts for this demo page.
+
+Source Serif 4 (italic)
+- File: src/assets/fonts/source-serif-4-italic.ttf
+- Source: https://fonts.google.com/specimen/Source+Serif+4
+- License: SIL Open Font License 1.1
+- License text: https://openfontlicense.org

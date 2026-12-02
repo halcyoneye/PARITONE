@@ -1,0 +1,36 @@
+appId: com.paritone.studio
+productName: PARITONE
+directories:
+  output: release/current
+  buildResources: desktop/resources
+files:
+  - dist/**/*
+  - '!dist/native/**/*'
+  - '!dist/fonts/local-typography/**/*'
+  - '!dist/fusion/paritone-home.mp4'
+  - desktop/**/*
+  - package.json
+extraResources:
+  - from: dist/native
+    to: native
+asar: true
+asarUnpack:
+  - node_modules/@img/**/*
+  - node_modules/sharp/**/*
+compression: normal
+win:
+  icon: public/icons/app.ico
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  shortcutName: PARITONE
+  artifactName: ${productName}-${version}-${arch}-setup.${ext}
+portable:
+  artifactName: ${productName}-${version}-${arch}-portable.${ext}

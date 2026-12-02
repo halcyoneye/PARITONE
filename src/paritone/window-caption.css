@@ -1,0 +1,220 @@
+/* The finish occupies only the header's own surface; the photo stays below it. */
+html body[data-custom-caption] .app-header.desktop-caption.nav {
+  --caption-height: 60px;
+  --caption-tint: var(--glass-thin-tint);
+  --caption-blur: var(--glass-thin-blur);
+  --caption-transition: 150ms;
+  --caption-base: var(--glass-thin-face);
+  --caption-top-light: var(--glass-light);
+  --caption-edge: var(--glass-shade);
+  position: sticky;
+  inset: 0 auto auto;
+  isolation: isolate;
+  display: flex;
+  flex: 0 0 var(--caption-height);
+  width: 100%;
+  max-width: none;
+  height: var(--caption-height);
+  min-height: var(--caption-height);
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  gap: 16px;
+  margin: 0;
+  padding: 0 12px 0 24px;
+  background: var(--paper);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+  backdrop-filter: none;
+  /* Keep the default app-region so the glass layers don't inherit no-drag. */
+}
+html body[data-custom-caption] #content { min-height: calc(100svh - 60px); }
+html body[data-custom-caption][data-mode="archiveHome"] .app-header.desktop-caption.nav {
+  --caption-tint: var(--glass-home-tint);
+  --caption-blur: var(--glass-home-blur);
+}
+.desktop-caption::before,
+.desktop-caption::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.desktop-caption::before {
+  z-index: -1;
+  background: var(--glass-sheen);
+  box-shadow: var(--glass-bevel), var(--glass-low-shadow);
+}
+.desktop-caption::after {
+  z-index: -2;
+  background-color: var(--caption-base);
+}
+@supports (backdrop-filter: blur(8px)) {
+  html body[data-custom-caption] .app-header.desktop-caption.nav { background: transparent; }
+  .desktop-caption::after {
+    background-color: color-mix(in srgb, var(--caption-base) var(--caption-tint), transparent);
+    backdrop-filter: blur(var(--caption-blur));
+  }
+}
+html body[data-custom-caption] .desktop-caption .brand {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  justify-content: flex-start;
+}
+html body[data-custom-caption] .desktop-caption .brand .brand-art { width: 171px; gap: 7px; }
+html body[data-custom-caption] .desktop-caption .brand .brand-symbol { width: 30px; }
+html body[data-custom-caption] .desktop-caption .brand .brand-wordmark { width: 134px; }
+html body[data-custom-caption] .desktop-caption .links {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+html body[data-custom-caption] .desktop-caption .links button:not(.gb),
+html body[data-custom-caption] .desktop-caption .header-tools :is(.search-trigger, .menu-trigger):not(.gb) {
+  position: relative;
+  min-width: 44px;
+  min-height: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  box-shadow: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--text-action);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color var(--caption-transition), color var(--caption-transition);
+}
+.desktop-caption .menu-trigger .caption-menu-label { font: inherit; }
+html body[data-custom-caption] .desktop-caption .links button:hover:not(.gb),
+html body[data-custom-caption] .desktop-caption .header-tools :is(.search-trigger, .menu-trigger):hover:not(.gb) {
+  background-color: var(--selected-surface);
+}
+html body[data-custom-caption] .desktop-caption.nav .links [aria-current="page"]:not(.gb) {
+  color: var(--selected-ink);
+}
+html body[data-custom-caption] .desktop-caption.nav .links [aria-current="page"]::after {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: auto auto 5px 50%;
+  width: 16px;
+  height: 2px;
+  transform: none;
+  translate: -50%;
+  border-radius: 1px;
+  background: var(--action-primary);
+}
+.desktop-caption .caption-drag { flex: 1 0 44px; align-self: stretch; -webkit-app-region: drag; }
+html body[data-custom-caption] .desktop-caption .brand { border-radius: 9px; }
+html body[data-custom-caption] .desktop-caption .header-tools {
+  flex: none;
+  gap: 8px;
+  flex-wrap: nowrap;
+  margin: 0;
+  min-width: 0;
+}
+.desktop-caption :is(button, a) { -webkit-app-region: no-drag; }
+html body[data-custom-caption] .desktop-caption .header-tools .search-trigger kbd {
+  border: 1px solid transparent;
+  padding: 2px 5px;
+  border-radius: 5px;
+  color: var(--muted);
+  background: transparent;
+  box-shadow: none;
+  font-size: 11px;
+}
+html body[data-custom-caption] .desktop-caption .caption-new {
+  flex: none;
+  --button-height: 44px;
+  min-width: 104px;
+  min-height: 44px;
+  height: 44px;
+  padding-inline: 15px;
+  justify-content: center;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+.desktop-caption .caption-buttons {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  padding-left: 8px;
+  border-left: 1px solid transparent;
+}
+.desktop-caption .caption-buttons::before {
+  content: "";
+  position: absolute;
+  inset: 8px auto 8px -1px;
+  width: 2px;
+  background:
+    linear-gradient(transparent, var(--line) 25% 75%, transparent) left / 1px 100% no-repeat,
+    linear-gradient(transparent, var(--caption-top-light) 25% 75%, transparent) right / 1px 100% no-repeat;
+  pointer-events: none;
+}
+html body[data-custom-caption] .desktop-caption .caption-buttons button {
+  flex: 0 0 44px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  color: var(--ink);
+  transition: background-color var(--caption-transition), color var(--caption-transition);
+  transform: none;
+}
+.desktop-caption .caption-buttons button > svg { width: 17px; height: 17px; pointer-events: none; }
+html body[data-custom-caption] .desktop-caption [data-caption-command="close"]:is(:hover, :active) {
+  color: var(--danger-text);
+}
+.desktop-caption button:focus-visible { outline-offset: -3px; }
+@media (width < 1200px) {
+  html body[data-custom-caption] .desktop-caption .header-tools .search-trigger :is(.caption-search-label, kbd) { display: none; }
+}
+@media (width < 1050px) {
+  html body[data-custom-caption] .app-header.desktop-caption.nav { gap: 10px; padding-left: 14px; }
+  .desktop-caption .caption-menu-label { display: none; }
+  html body[data-custom-caption] .desktop-caption .links { gap: 6px; }
+}
+@media (width < 960px) {
+  html body[data-custom-caption] .desktop-caption .links { display: none; }
+  html body[data-custom-caption] .desktop-caption .brand .brand-art { width: 30px; }
+  html body[data-custom-caption] .desktop-caption .brand .brand-wordmark { display: none; }
+}
+@media (width < 620px) {
+  html body[data-custom-caption] .app-header.desktop-caption.nav { padding-inline: 8px; gap: 5px; }
+  html body[data-custom-caption] .desktop-caption .header-tools { gap: 2px; }
+  html body[data-custom-caption] .desktop-caption .caption-buttons { padding-left: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body[data-custom-caption] .app-header.desktop-caption.nav { --caption-transition: 0ms; }
+}
+html[data-reduced="true"] body[data-custom-caption] .app-header.desktop-caption { --caption-transition: 0ms; }
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  .desktop-caption::before { background: none; box-shadow: none; }
+  .desktop-caption::after { backdrop-filter: none; background: var(--paper); border-bottom: 1px solid var(--control-edge); }
+}
+@media (forced-colors: active) {
+  .desktop-caption::after { background: Canvas; box-shadow: none; border-bottom: 1px solid CanvasText; }
+  html body[data-custom-caption] .desktop-caption.nav .links [aria-current="page"]::after { forced-color-adjust: none; background: Highlight; }
+  html body[data-custom-caption] .desktop-caption .caption-buttons button:is(:hover, :active, [data-caption-visual]) {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+}

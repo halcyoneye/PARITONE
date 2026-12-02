@@ -1,0 +1,5 @@
+Unsplash License. Source: https://unsplash.com/license
+Downloaded 2026-11-14 for bundled PARITONE example photographs.
+Unsplash grants an irrevocable, nonexclusive, worldwide copyright license to download, copy, modify, distribute, perform and use images, including commercially, without permission or attribution. Compiling images to replicate a similar or competing service is excluded.
+Source URL and file hash for each image: sources.json.
+This is a license summary; see the linked original terms.

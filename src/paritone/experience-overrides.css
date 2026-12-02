@@ -1,0 +1,472 @@
+/* Focused experience pass: preserve PARITONE's editorial stage while clarifying task priority. */
+
+.ticker {
+  overflow: hidden;
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+  min-width: 200%;
+  animation: paritone-ticker 42s linear infinite;
+  will-change: transform;
+}
+.ticker-track span {
+  flex: 0 0 12.5%;
+  min-width: 180px;
+  padding-left: 24px;
+}
+@keyframes paritone-ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* The wordmark remains the anchor, but leaves more room for the color study. */
+.brand strong { font-size: .92em; }
+.brand img { width: 25px; height: 25px; }
+.hero-word { width: min(30vw, 520px); }
+.menu-trigger { flex-shrink: 0; }
+.search-trigger { white-space: nowrap; }
+.search-label { display: inline; }
+
+/* Recent work is a real continuation point, not a permanent promotional card. */
+.home-recent > span:last-of-type {
+  min-width: 0;
+  gap: 10px;
+}
+.home-recent > span:last-of-type:first-letter { text-transform: none; }
+.home-recent em {
+  max-width: 62%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .search-trigger kbd { display: none; }
+}
+
+@media (max-width: 650px) {
+  body[data-mode='archiveHome'] .search-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  body[data-mode='archiveHome'] .search-trigger:not(.gb) {
+    min-width: 42px;
+    height: 38px;
+    padding: 0 10px;
+  }
+  body[data-mode='archiveHome'] .header-tools {
+    gap: 6px;
+  }
+  .hero-word {
+    width: 74%;
+  }
+  .home-recent em {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 390px) {
+  body[data-mode='archiveHome'] .search-trigger {
+    width: 38px;
+  }
+  body[data-mode='archiveHome'] .search-trigger:not(.gb) {
+    min-width: 38px;
+    padding: 0;
+    font-size: 0;
+  }
+  body[data-mode='archiveHome'] .search-trigger::before {
+    content: "⌕";
+    line-height: 1;
+  }
+  body[data-mode='archiveHome'] .search-trigger:not(.gb)::before {
+    font-size: 18px;
+  }
+}
+
+:root[data-reduced='true'] .ticker-track { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none; }
+}
+
+
+/* Result delivery: one clear primary export, with quieter follow-up actions. */
+.export-block {
+  margin-top: 18px;
+  padding: 14px 0 12px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.export-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.export-heading > span {
+  color: var(--ink);
+  font-size: var(--text-meta);
+  letter-spacing: .02em;
+}
+.export-heading small {
+  color: var(--muted);
+  font-size: var(--text-meta);
+  line-height: var(--line-meta);
+}
+.recipe .export-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 0;
+  border-bottom: 0;
+}
+.recipe .export-actions .primary-export:not(.gb) {
+  width: 100%;
+  min-height: 42px;
+  justify-content: center;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 7px;
+  text-align: center;
+}
+.recipe .export-actions #ps-guide:not(.gb) {
+  width: 100%;
+  min-height: 42px;
+  justify-content: space-between;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 7px;
+  text-align: left;
+}
+.recipe .export-actions .primary-export:not(.gb):not(:disabled):hover {
+  color: #fff;
+  background: var(--action-hover);
+  border-color: var(--action-hover);
+  transform: translateY(-1px);
+}
+.recipe .export-actions .primary-export:not(.gb):disabled {
+  color: var(--muted);
+  background: transparent;
+  border-color: var(--line);
+  opacity: .72;
+}
+.export-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.export-secondary button {
+  flex: 1 1 0;
+  text-align: left;
+}
+.export-secondary button:not(.gb) {
+  min-width: 0;
+}
+.generation-meta {
+  min-height: 16px;
+  margin: -5px 0 10px;
+  color: var(--muted);
+  font-size: var(--text-meta);
+  line-height: var(--line-meta);
+}
+.study-status[data-stage="error"]::before {
+  background: var(--danger);
+}
+.viewer-lead {
+  max-width: 36ch;
+  margin: 12px 0 18px;
+  color: var(--muted);
+  font-size: var(--text-meta);
+  line-height: 1.7;
+}
+.project-card .card-foot {
+  align-items: flex-start;
+  gap: 14px;
+}
+.project-card .project-status {
+  display: grid;
+  gap: 3px;
+  max-width: 28ch;
+  color: var(--ink);
+  font-size: var(--text-meta);
+  line-height: var(--line-meta);
+}
+.project-card .project-status small {
+  color: var(--muted);
+  font-size: var(--text-meta);
+  line-height: var(--line-meta);
+}
+
+@media (max-width: 650px) {
+  .export-secondary {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0;
+  }
+  .export-secondary button:not(.gb) {
+    padding-block: 8px;
+  }
+}
+
+:root[data-theme="dark"] .export-heading > span {
+  color: var(--paper);
+}
+
+/* The status sits on the card surface. In dark mode var(--paper) is the page
+   color, so the old shared rule made this 11px line invisible. */
+:root[data-theme="dark"] .project-card .project-status {
+  color: var(--ink);
+}
+:root[data-theme="dark"] .recipe .export-actions .primary-export:not(.gb):not(:disabled):hover {
+  color: #fff;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Pulse-inspired control system                                              */
+/*                                                                            */
+/* The home CTA already owns the full cube-roll treatment in home-stage.css.  */
+/* All other action controls use the same capsule, outline and flat hover     */
+/* language without changing their semantic role or DOM/event hooks.          */
+/* -------------------------------------------------------------------------- */
+/* Keep the header controls in the same family as the reference project's nav. */
+.app-header nav button:not(.roll-button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.app-header nav button:not(.roll-button):not(.gb) {
+  min-height: 42px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: var(--pulse-control-radius);
+  transition: color 170ms ease, background-color 170ms ease, border-color 170ms ease, transform 170ms ease;
+}
+
+.app-header nav button:not(.roll-button):hover:not(.gb) {
+  color: var(--ink);
+  background: var(--soft);
+  border-color: var(--pulse-control-line);
+  transform: translateY(-1px);
+}
+
+/* The export CTA is a full-width capsule; follow-up exports stay text-level. */
+.recipe .export-actions .primary-export:not(.gb) {
+  min-height: var(--pulse-control-height);
+  border-radius: var(--pulse-control-radius);
+  padding: 10px 16px;
+  box-shadow: none;
+}
+
+.recipe .export-actions .primary-export:not(.gb):not(:disabled):hover {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+  transform: translateY(-1px);
+  box-shadow: none;
+}
+
+.pill.text:not(.roll-button):not(.gb),
+.text-button:not(.gb),
+.export-actions button:not(.gb),
+.card-foot button:not(.gb),
+.archive-open:not([data-glass-role="surface"]) .read-more,
+.menu-grid button.text:not(.gb) {
+  min-height: 34px;
+  padding: 7px 2px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+  box-shadow: none;
+}
+
+.pill.text:not(.roll-button):hover:not(.gb),.text-button:hover:not(.gb),.export-actions button:hover:not(.gb),.card-foot button:hover:not(.gb),.archive-open:not([data-glass-role="surface"]) .read-more:hover,.menu-grid button.text:hover:not(.gb) {
+  color: var(--ink);
+  background: transparent;
+  border-color: transparent;
+  transform: translateX(3px);
+  box-shadow: none;
+}
+
+/* Icon controls remain round because their icon-only meaning is different. */
+.pill.icon:not(.roll-button),
+.favorite.icon,
+.close-button {
+  width: 42px;
+}
+.pill.icon:not(.roll-button):not(.gb),.favorite.icon:not(.gb),.close-button:not(.gb) {
+  min-width: 42px;
+  height: 42px;
+  min-height: 42px;
+  padding: 8px;
+  border: 1px solid var(--pulse-control-line);
+  border-radius: 50%;
+  box-shadow: none;
+}
+
+.favorite.icon:hover:not(.gb),.favorite.icon[aria-pressed="true"]:not(.gb),.close-button:hover:not(.gb) {
+  color: var(--pulse-control-hover-ink);
+  background: var(--pulse-control-hover);
+  border-color: var(--pulse-control-hover-ink);
+  transform: translateY(-1px);
+  box-shadow: none;
+}
+
+/* Segmented and layer controls retain their selection semantics, but lose the
+   unrelated card-like shadows and use the same rounded outline language. */
+.segmented {
+  border-radius: var(--pulse-control-radius);
+  border-color: var(--pulse-control-line);
+  box-shadow: none;
+}
+
+.segmented button:not(.gb) {
+  min-height: 32px;
+  border-radius: var(--pulse-control-radius);
+}
+
+.segmented button[aria-pressed="true"]:not(.gb) {
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: none;
+}
+
+.layer-list button[aria-pressed="true"]:not(.gb) {
+  box-shadow: inset 3px 0 0 var(--action-primary);
+}
+
+/* Upload/photo surfaces are intentionally not made pill-shaped: they are
+   drop targets, not compact actions. */
+.reference-slot,
+.project-cover,
+.archive-open {
+  box-shadow: none;
+}
+
+/* Preserve loading, disabled and reduced-motion behavior after the restyle. */
+button[data-state="loading"]:not(.gb),button[aria-busy="true"]:not(.gb) {
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-header nav button:not(.gb),.pill:not(.roll-button):not(.gb),.generate:not(.gb),.menu-grid button:not(.gb),.category-tabs button:not(.gb),.confirm-actions button:not(.gb),.menu-trigger:not(.gb),.search-trigger:not(.gb),.text-button:not(.gb),.export-actions button:not(.gb),.card-foot button:not(.gb),.read-more,.favorite.icon:not(.gb),.close-button:not(.gb) {
+    transition: none;
+  }
+}
+
+@media (max-width: 650px) {
+  .app-header nav button:not(.roll-button):not(.gb) {
+    min-height: 38px;
+    padding-inline: 10px;
+  }
+
+  .search-trigger:not(.gb),.menu-trigger:not(.gb) {
+    min-height: 38px;
+  }
+}
+
+/* Header navigation follows the same visible capsule language as Pulse. */
+.app-header nav {
+  gap: 8px;
+}
+
+.app-header nav button:not(.roll-button):not(.gb) {
+  border-color: var(--pulse-control-line);
+  background: color-mix(in srgb, var(--paper) 76%, transparent);
+}
+
+.app-header nav button:not(.roll-button):hover:not(.gb) {
+  background: var(--pulse-control-hover);
+  border-color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .app-header nav {
+    gap: 4px;
+  }
+
+  .app-header nav button:not(.roll-button):not(.gb) {
+    padding-inline: 10px;
+  }
+}
+
+
+/* Keep every menu destination in the same outlined-pill family. The old
+   text-link treatment made the dialog feel inconsistent with the Pulse ref. */
+.menu-dialog .menu-grid button:not(.roll-button):not(.gb),.menu-dialog .menu-grid button.secondary:not(.roll-button):not(.gb),.menu-dialog .menu-grid button.text:not(.roll-button):not(.gb) {
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--pulse-control-line);
+  border-radius: var(--pulse-control-radius);
+  background: color-mix(in srgb, var(--paper) 76%, transparent);
+  color: var(--ink);
+  box-shadow: none;
+}
+
+.menu-dialog .menu-grid button:not(.roll-button):hover:not(.gb),.menu-dialog .menu-grid button.secondary:not(.roll-button):hover:not(.gb),.menu-dialog .menu-grid button.text:not(.roll-button):hover:not(.gb),.menu-dialog .menu-grid button:not(.roll-button):focus-visible:not(.gb) {
+  background: var(--selected-surface);
+  color: var(--ink);
+  border-color: var(--ink);
+  transform: none;
+  box-shadow: none;
+}
+
+/* nav-link's legacy underline conflicts with its new capsule silhouette. */
+.app-header nav button.nav-link::after {
+  content: none;
+  display: none;
+}
+
+/* Current section: a small dot inside the capsule marks the active nav item
+   without changing its width, so the header cannot reflow between routes. */
+
+/* At the compact breakpoint the header nav collapses into the menu, so the
+   menu carries the same current-section cue as an inset accent bar. */
+
+.app-header nav button.nav-link:not(.roll-button):hover:not(.gb),.app-header nav button.nav-link:not(.roll-button):focus-visible:not(.gb) {
+  color: var(--ink);
+  background: var(--selected-surface);
+  border-color: var(--ink);
+  transform: none;
+}
+
+.app-header nav button.nav-link:not(.roll-button):hover small,
+.app-header nav button.nav-link:focus-visible small {
+  color: inherit;
+}
+
+/* Pulse's color reveal, without the hover lift/shadow that looked unrelated. */
+.close-button:hover:not(.gb),.close-button:focus-visible:not(.gb) {
+  color: var(--ink);
+  background: var(--selected-surface);
+  border-color: var(--ink);
+  transform: none;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-header nav button.nav-link:not(.gb),.menu-dialog .menu-grid button:not(.gb),.close-button:not(.gb) {
+    transition: none;
+  }
+}
+
+.app-header nav button.nav-link:focus-visible,
+.menu-dialog .menu-grid button:focus-visible,
+.close-button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+/* -------------------------------------------------------------------------- */
+/* Shared CTA buttons: reuse the exact home roll-button structure and motion. */
+/* -------------------------------------------------------------------------- */
+
+@media (max-width: 390px) {
+
+  body[data-mode='archiveHome'] .search-trigger::before {
+    content: none;
+  }
+}

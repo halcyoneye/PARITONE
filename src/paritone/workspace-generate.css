@@ -1,0 +1,22 @@
+/* Workspace layout only. Shared action states and the glass finish stay with their owners. */
+.generate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+.generate span { font-size: 20px; }
+.recipe .generate { margin: 0; }
+.generate:not(.gb) {
+  background: var(--action-primary);
+  color: var(--on-action);
+  border-radius: 30px;
+  font-size: var(--text-action);
+}
+.recipe .generate:not(.gb) {
+  min-height: 44px;
+  padding: 12px 19px;
+}
+@media (min-width: 960px) and (max-height: 650px) {
+  .recipe .generate:not(.gb) { min-height: 40px; }
+}

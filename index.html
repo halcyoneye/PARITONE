@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#F1EFF3" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' data: blob: ws:; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
+    <title>PARITONE · Color in motion</title>
+    <link rel="icon" href="/favicon.svg" />
+    <meta
+      name="description"
+      content="PARITONE — 从一帧心动，到你的色彩表达。"
+    />
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: var(--paper, #F1EFF3);
+        color: var(--ink, #29232F);
+      }
+    </style>
+    <link rel="stylesheet" href="/src/paritone/startup-intro.css" />
+  </head>
+  <body>
+    <div id="startup-intro" class="startup-intro" aria-hidden="true">
+      <div class="startup-intro__backdrop"></div>
+      <div class="startup-intro__position">
+        <div class="startup-intro__mark">
+          <svg class="intro-landscape" viewBox="0 0 128 128" aria-hidden="true">
+            <defs>
+              <!-- Upper contour of #mountain in fold-symbol.svg; the summit is on the cool leaf. -->
+              <path id="intro-ridge" pathLength="1" d="M0 86C21 83 36 75 53 66C66 59 77 52 87.7 40Q89 38.4 90.1 40L97 49.8C100 54 102 55 105 58.2C113 66.6 120 71.7 128 76" />
+              <clipPath id="intro-warm-page"><path transform="matrix(.96 .35 0 .87 1 -4)" d="M6 19H62V109H18Q6 109 6 97Z"/></clipPath>
+              <clipPath id="intro-cool-page"><path transform="matrix(.94 -.49 0 .87 3 51.7)" d="M67 19H110Q122 19 122 31V109H67Z"/></clipPath>
+              <clipPath id="intro-below-ridge"><path d="M0 86C21 83 36 75 53 66C66 59 77 52 87.7 40Q89 38.4 90.1 40L97 49.8C100 54 102 55 105 58.2C113 66.6 120 71.7 128 76V128H0Z"/></clipPath>
+              <image id="intro-pigment" href="/brand/fold-symbol.svg" width="128" height="128" />
+            </defs>
+            <g class="intro-leaf intro-leaf--warm"><g clip-path="url(#intro-warm-page)">
+              <use class="intro-sky" href="#intro-pigment"/>
+              <g clip-path="url(#intro-below-ridge)"><use class="intro-ground" href="#intro-pigment"/></g>
+              <use class="intro-ridge-ink" href="#intro-ridge"/>
+            </g></g>
+            <g class="intro-leaf intro-leaf--cool"><g clip-path="url(#intro-cool-page)">
+              <use class="intro-sky" href="#intro-pigment"/>
+              <g clip-path="url(#intro-below-ridge)"><use class="intro-ground" href="#intro-pigment"/></g>
+              <use class="intro-ridge-ink" href="#intro-ridge"/>
+            </g></g>
+          </svg>
+          <img class="startup-intro__symbol" src="/brand/fold-symbol.svg" width="128" height="128" alt="" />
+        </div>
+        <span class="startup-intro__wordmark brand-art">
+          <svg class="intro-lettering" viewBox="0 0 724 124" aria-hidden="true">
+            <defs><mask id="intro-letterpress" maskUnits="userSpaceOnUse" x="0" y="0" width="724" height="124">
+              <!-- These strokes reveal the original outlines underneath. Coordinates follow the type designer's 100-unit grid. -->
+              <g transform="translate(10 12)" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round">
+                <path class="ink-run ink-ri" pathLength="1" stroke-width="27" d="M220 52C239 60 249 99 276 101C292 102 302 91 302 76V4"/>
+                <path class="ink-run ink-it" pathLength="1" stroke-width="22" d="M282 3H374"/>
+                <path class="ink-run ink-to" pathLength="1" stroke-width="23" d="M374 3H448C483 0 495 24 495 50C495 81 477 99 455 99C426 99 416 76 416 51C416 25 427 6 451 3"/>
+                <path class="ink-run ink-t" pathLength="1" stroke-width="24" d="M374 4V91Q377 98 394 98H351"/>
+                <path class="ink-run ink-ar" pathLength="1" stroke-width="26" d="M132 98H175Q199 98 199 82V9Q199 3 182 3H219C262 3 261 56 221 56H207"/>
+                <path class="ink-run ink-r-foot" pathLength="1" stroke-width="18" d="M197 86Q201 98 219 98"/>
+                <path class="ink-run ink-a" pathLength="1" stroke-width="27" d="M78 98Q88 98 94 84L123 5L151 83Q155 97 173 98"/>
+                <path class="ink-run ink-a-bar" pathLength="1" stroke-width="18" d="M100 64H137M90 95H103"/>
+                <path class="ink-run ink-p" pathLength="1" stroke-width="26" d="M42 98H4Q21 98 20 84V6H2H43C83 7 82 55 42 57H19"/>
+                <path class="ink-run ink-ne" pathLength="1" stroke-width="26" d="M517 98H546Q529 98 529 82V7L594 92Q600 98 619 98H624Q644 98 644 83V9Q644 3 625 3H692L699 17"/>
+                <path class="ink-run ink-n-stem" pathLength="1" stroke-width="22" d="M598 89V13Q598 3 584 3H614"/>
+                <path class="ink-run ink-e-finish" pathLength="1" stroke-width="22" d="M644 51H676L679 36V63M644 96H682Q693 96 702 76"/>
+              </g>
+            </mask></defs>
+            <g mask="url(#intro-letterpress)">
+              <image class="brand-on-light" href="/brand/fold-wordmark-dark.svg" width="724" height="124"/>
+              <image class="brand-on-dark" href="/brand/fold-wordmark-light.svg" width="724" height="124"/>
+            </g>
+          </svg>
+          <img class="brand-wordmark brand-on-light" src="/brand/fold-wordmark-dark.svg" width="724" height="124" alt="" />
+          <img class="brand-wordmark brand-on-dark" src="/brand/fold-wordmark-light.svg" width="724" height="124" alt="" />
+        </span>
+        <p class="startup-intro__caption">COLOR IN MOTION</p>
+      </div>
+    </div>
+    <div id="app"></div>
+    <script type="module" src="/src/paritone/app.ts"></script>
+  </body>
+</html>

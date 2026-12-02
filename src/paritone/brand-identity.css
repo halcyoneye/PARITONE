@@ -1,0 +1,58 @@
+/* Fold symbol and continuous wordmark; only the lettering changes with theme. */
+.brand-art {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  line-height: 0;
+}
+.app-header.nav .brand {
+  min-height: 44px;
+  height: 44px;
+}
+.app-header.nav .brand .brand-art {
+  width: 207px;
+  height: 40px;
+  gap: 6px;
+}
+.menu-dialog footer .brand-art {
+  width: 136px;
+  height: 25px;
+}
+html body .brand-art img {
+  display: block;
+  height: auto;
+  object-fit: contain;
+  filter: none;
+}
+.app-header.nav .brand .brand-art img {
+  height: auto;
+  filter: none;
+}
+.app-header.nav .brand .brand-art .brand-symbol {
+  width: 34px;
+  flex: none;
+}
+.app-header.nav .brand .brand-art .brand-wordmark {
+  width: calc(100% - 40px);
+}
+html body .brand-art .brand-wordmark {
+  width: 100%;
+  min-width: 0;
+}
+.og-brand .og-brand-signature {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.og-brand-signature .brand-art {
+  width: 77px;
+}
+html body .brand-art .brand-on-dark {
+  display: none;
+}
+:root[data-theme="dark"] body .brand-art .brand-on-light {
+  display: none;
+}
+:root[data-theme="dark"] body .brand-art .brand-on-dark {
+  display: block;
+}

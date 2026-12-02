@@ -1,0 +1,238 @@
+/* Native form behavior with the shared glass edge and state language. */
+:root {
+  --control-radius: 11px;
+  --control-field-height: 42px;
+  --control-range-height: 28px;
+  --control-track: color-mix(in srgb, var(--gb-text) 12%, transparent);
+  --control-field: var(--glass-tool);
+  --control-thumb: var(--surface);
+  --control-on-accent: var(--on-action);
+}
+:root[data-theme="dark"] { --control-on-accent: var(--on-action); }
+body input:is([type="text"], :not([type]), [type="number"]) {
+  min-width: 0;
+  min-height: var(--control-field-height);
+  border: 1px solid var(--gb-edge);
+  border-radius: var(--control-radius);
+  padding: 8px 12px;
+  background: var(--control-field);
+  box-shadow: var(--glass-bevel);
+  color: var(--gb-text);
+  font: 400 13px/1.5 var(--sans, system-ui);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+body .search-field {
+  border: 1px solid var(--gb-edge);
+  border-radius: var(--control-radius);
+  background: var(--control-field);
+  min-height: var(--control-field-height);
+  box-shadow: var(--glass-bevel);
+}
+body .search-field input[type="search"] {
+  appearance: none;
+  min-width: 0;
+  min-height: 38px;
+  background: transparent;
+  border: 0;
+  padding-block: 6px;
+  border-radius: 0;
+  color: var(--gb-text);
+  outline: none;
+}
+body .search-field:focus-within,
+body :is(input,select,summary,a[href]):not(.search-field input[type="search"]):focus-visible {
+  outline: 2px solid var(--gb-focus);
+  outline-offset: 3px;
+}
+body input:is([aria-invalid="true"], :user-invalid) { border-color: var(--gb-error); }
+body input:disabled { cursor: not-allowed; }
+body select,
+body :is(a.pill, input[type="button"], input[type="submit"]) {
+  box-sizing: border-box;
+  min-height: 40px;
+  max-width: 100%;
+  border: 1px solid var(--gb-edge);
+  border-radius: var(--control-radius);
+  padding: 8px 12px;
+  background: var(--control-field);
+  box-shadow: var(--glass-bevel), var(--glass-low-shadow);
+  color: var(--gb-text);
+  font: 500 13px/1.5 var(--sans, system-ui);
+  text-decoration: none;
+  cursor: pointer;
+  color-scheme: light;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+body a.pill { display: inline-flex; gap: 10px; align-items: center; }
+:root[data-theme="dark"] select { color-scheme: dark; }
+body select:hover:not(:disabled) { border-color: var(--focus-ring); }
+body select:disabled { opacity: 0.5; cursor: not-allowed; }
+body select[aria-busy="true"] { cursor: progress; }
+body select:is([aria-invalid="true"], :user-invalid) { border-color: var(--gb-error); }
+@supports (appearance: base-select) {
+  body select:not([multiple]), body select:not([multiple])::picker(select) { appearance: base-select; }
+  body select:not([multiple]) { display: inline-flex; align-items: center; gap: 16px; }
+  body select::picker-icon {
+    content: "";
+    width: 16px;
+    height: 16px;
+    background: currentColor;
+    mask: url("./icons/chevron-down.svg") center / contain no-repeat;
+    opacity: 0.65;
+    margin-inline-start: auto;
+    transition: rotate 160ms ease;
+  }
+  body select:open::picker-icon { rotate: 180deg; }
+  body select::picker(select) {
+    padding: 6px;
+    margin-block: 6px;
+    max-height: min(320px, 60vh);
+    border: 1px solid var(--gb-edge);
+    border-radius: 14px;
+    background: var(--glass-float);
+    color: var(--gb-text);
+    box-shadow: var(--glass-float-shadow);
+    backdrop-filter: var(--glass-float-filter);
+  }
+  body select option { min-height: 38px; padding: 9px 12px; border-radius: 9px; gap: 12px; font: inherit; }
+  body select option:is(:hover, :focus-visible, :checked) { background: var(--glass-selection); color: var(--selected-ink); }
+  body select option:focus-visible { outline: 2px solid var(--gb-focus); outline-offset: -2px; }
+  body select option::checkmark { color: var(--gb-warm); }
+}
+/* The input retains native keyboard/value semantics; only its paint changes. */
+body input[type="range"]:not(#compare-slider) {
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: var(--control-range-height);
+  border: 0;
+  padding: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--gb-accent);
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+body input[type="range"]:not(#compare-slider)::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 8px;
+  background: var(--gradient-range) left / var(--control-progress, 50%) 100% no-repeat, var(--control-track);
+  box-shadow: inset 0 1px 1px color-mix(in srgb, var(--shadow-ink) 7.84%, transparent);
+}
+body input[type="range"]:not(#compare-slider)::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border: 1px solid var(--control-edge);
+  border-radius: 50%;
+  background: var(--control-thumb);
+  box-shadow: inset 0 1px 0 #ffffffa0, 0 1px 4px color-mix(in srgb, var(--shadow-ink) 18.82%, transparent);
+  transition: box-shadow 140ms ease, scale 110ms ease;
+}
+body input[type="range"]:not(#compare-slider):hover::-webkit-slider-thumb { box-shadow: 0 0 0 4px var(--gb-selected), 0 1px 4px color-mix(in srgb, var(--shadow-ink) 14.51%, transparent); }
+body input[type="range"]:not(#compare-slider):active::-webkit-slider-thumb { scale: 1.1; box-shadow: 0 0 0 5px var(--gb-selected); }
+body input[type="range"]:disabled { opacity: 0.45; cursor: not-allowed; }
+body input[type="checkbox"] {
+  appearance: none;
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex-shrink: 0;
+  border: 1px solid var(--control-edge);
+  border-radius: 5px;
+  background: var(--control-field);
+  box-shadow: var(--glass-bevel), var(--glass-low-shadow);
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+body input[type="checkbox"]::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background: var(--control-on-accent);
+  mask: url("./icons/check.svg") center / contain no-repeat;
+  opacity: 0;
+  scale: 0.75;
+  transition: opacity 120ms ease, scale 140ms ease;
+}
+body input[type="checkbox"]:checked { background: var(--glass-sheen), var(--gb-accent); border-color: var(--gb-accent); }
+@media (prefers-reduced-transparency: reduce) {
+  body input[type="checkbox"]:checked { background: var(--gb-accent); }
+}
+body input[type="checkbox"]:checked::before { opacity: 1; scale: 1; }
+body input[type="checkbox"]:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+body input[type="checkbox"]:disabled::before { transition: none; }
+/* Switches keep the same native input and associated label. */
+body .setting-row input[type="checkbox"] { width: 38px; height: 23px; border-radius: 99px; }
+body .setting-row input[type="checkbox"]::before {
+  position: absolute;
+  inset: 3px auto auto 3px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  mask: none;
+  background: var(--gb-text);
+  opacity: 0.65;
+  scale: 1;
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--shadow-ink) 12.55%, transparent);
+  transition: translate 180ms var(--gb-ease), background 150ms ease;
+}
+body .setting-row input[type="checkbox"]:checked::before { translate: 15px; background: var(--control-on-accent); opacity: 1; }
+body .setting-row input[type="checkbox"]:disabled { border-style: dashed; }
+body .setting-row:has(input:disabled) { cursor: not-allowed; }
+.kyant-control-knob {
+  position: fixed;
+  width: 24px;
+  height: 16px;
+  border-radius: 99px;
+  z-index: 999;
+  pointer-events: none;
+  visibility: hidden;
+}
+.kyant-control-knob[data-glass-optics="svg-backdrop"] {
+  visibility: visible;
+  backdrop-filter: blur(calc(8px * (1 - var(--knob-progress, 0)))) var(--gb-refraction);
+  background:
+    var(--kyant-rim, none) center / 100% 100% no-repeat,
+    color-mix(in srgb, var(--control-thumb) calc(100% - 72% * var(--knob-progress, 0)), transparent);
+  box-shadow: var(--glass-low-shadow), inset 0 0 0 1px var(--gb-edge);
+}
+body input[type="range"][data-kyant-knob]:not(#compare-slider)::-webkit-slider-thumb,
+body .setting-row input[type="checkbox"][data-kyant-knob]::before {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce), (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  .kyant-control-knob { display: none; }
+}
+body .number-control { display: flex; width: 100%; min-width: 0; position: relative; }
+body .number-control input[type="number"] { width: 100%; padding-inline-end: 34px; border-radius: var(--control-radius); border-color: var(--gb-edge); background: var(--control-field); color: var(--gb-text); }
+body .number-control input::-webkit-inner-spin-button { appearance: none; margin: 0; }
+body .number-tools { position: absolute; inset: 3px 3px 3px auto; display: grid; grid-template-rows: 1fr 1fr; width: 26px; border-inline-start: 1px solid var(--gb-edge); }
+/* Stacked steppers must override the shared text button's 36px minimum. */
+body .number-tools button.gb[data-control-step] { height: auto; min-height: 18px; padding: 2px 4px; border-radius: 5px; font-size: 12px; line-height: 1; }
+body .number-tools .ui-icon { width: 12px; height: 12px; }
+body details > summary { min-height: 30px; border-radius: 8px; color: var(--gb-text); cursor: pointer; }
+body details > summary::marker { color: var(--gb-cool); font-size: 0.8em; }
+body details > summary:hover { color: var(--gb-warm); }
+body kbd { border: 1px solid var(--gb-edge); border-radius: 6px; background: var(--gb-neutral); box-shadow: inset 0 1px 0 #ffffff40; color: inherit; font: 11px/1.5 var(--mono, monospace); padding: 2px 6px; }
+body .project-name > label { flex: none; color: var(--muted); font-size: 12px; }
+body .search-dialog > .search-label { display: block; margin: 16px 0 6px; color: var(--muted); font-size: 12px; }
+@media (prefers-reduced-motion: reduce) {
+  body select, body select::picker-icon, body input, body input::before, body input::-webkit-slider-thumb { transition: none; }
+}
+:root:is([data-reduced="true"], [data-motion="reduced"]) :is(select, input),
+:root:is([data-reduced="true"], [data-motion="reduced"]) select::picker-icon,
+:root:is([data-reduced="true"], [data-motion="reduced"]) input::before { transition: none; }
+@media (forced-colors: active) {
+  body select, body :is(a.pill,input[type="button"],input[type="submit"]) { color: ButtonText; border-color: ButtonText; background: ButtonFace; box-shadow: none; }
+  body select::picker(select) { background: Canvas; color: CanvasText; backdrop-filter: none; }
+  body select option:is(:hover,:focus-visible,:checked) { background: Highlight; color: HighlightText; }
+  body select option:focus-visible { outline-color: HighlightText; }
+  body input[type="checkbox"] { appearance: auto; }
+  body input[type="checkbox"]::before { display: none; }
+  body input[type="range"]:not(#compare-slider) { color: Highlight; }
+  body input[type="range"]:not(#compare-slider)::-webkit-slider-thumb { background: ButtonFace; border-color: ButtonText; box-shadow: none; }
+}

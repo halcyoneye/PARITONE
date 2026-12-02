@@ -1,0 +1,8 @@
+"Role","Source","Destination","Bytes","SHA256"
+"Base44","tools/promo/studio/out/PARITONE-V12-Native-1080p.mp4","tools/promo/records/PARITONE-V12-Native-1080p.mp4","33733252","42A8DDA957F21B667764421B89DCD9BDC457954E4CFCAC8F2E2782F52DEC7922"
+"UI flash","tools/promo/flash/film-audit/round-019/PARITONE-v19-Tidal-Light.mp4","tools/promo/records/PARITONE-v19-Tidal-Light.mp4","59788538","4B330B8416C928327664218B53C1748E2AD8D69F8ABC211BDE908A79A09A211C"
+"Fusion V29","tools/promo/studio/out/PARITONE-Motion-29-QHD60-Tech-Commercial-Dynamic-Groove.mp4","tools/promo/records/PARITONE-Motion-29-QHD60-Tech-Commercial-Dynamic-Groove.mp4","205522017","E99551B40C4546BCD9B052EDD0A0C0876246582C4DD1E35600C7178226096B54"
+"Earlier fusion alternate","tools/promo/studio/out/PARITONE-V12-V17-Fusion-V2-1080p.mp4","tools/promo/records/alternate/PARITONE-V12-V17-Fusion-V2-1080p.mp4","50038098","671FF31599C97B4AA1A32E74BC65CA583F4BC60D008CB796D9E64975015D2F42"
+"V29 audio export receipt","tools/promo/studio/out/qa/motion29-tech-commercial-groove/verification.json","tools/promo/records/records/V29/verification.json","1311","056FB74FFD375ECD6442D0840436A2DEB7E084665E3F5403CF82FDD62DF9E2F3"
+"V29 audio inputs notes","tools/promo/studio/out/qa/motion29-spectrum-score/试听说明.md","tools/promo/records/records/V29/试听说明.md","1840","73248928ECDE65C8850FA79171149D7FAA41F5C2A309EB31C4C2C56F5BA1BB56"
+"V19 audio timing","tools/promo/flash/film-audit/round-019/timing.json","tools/promo/records/records/V19/timing.json","9002","433BDC43B05437208FD24DD304C32F2832AABF2BE8D726B08288EAFDA662D62A"

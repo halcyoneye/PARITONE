@@ -1,0 +1,395 @@
+/* Final layout and interaction pass for workspace, viewer and dialogs.
+   Part of the PARITONE stylesheet; imported by style.css. */
+/* Final layout and interaction pass. Keep the existing visual language, but make
+   spacing, hierarchy, and transient control states consistent across routes. */
+html,
+body,
+#app {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.page {
+  width: 100%;
+  min-height: calc(100vh - 134px);
+  padding: var(--page-top) var(--page-x) var(--page-bottom);
+}
+
+.page-heading {
+  min-height: 0;
+  margin-bottom: var(--content-gap);
+  align-items: flex-end;
+}
+
+.page-heading > div:first-child {
+  min-width: 0;
+}
+
+.page-heading h1 {
+  max-width: 780px;
+  font-size: clamp(32px, 3.3vw, 58px);
+  line-height: 1.06;
+  letter-spacing: -1.4px;
+}
+
+.page-heading p {
+  max-width: 560px;
+  margin-top: 9px;
+}
+
+.heading-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.workspace-grid,
+.viewer-grid {
+  align-items: start;
+}
+
+.workspace-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(270px, 22vw);
+  gap: var(--section-gap);
+}
+
+.viewer-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 300px);
+  gap: var(--section-gap);
+}
+
+.collection-toolbar {
+  min-width: 0;
+  gap: 14px;
+}
+
+.collection-toolbar .search-field {
+  flex: 1 1 280px;
+}
+
+.project-grid,
+.archive-grid {
+  gap: clamp(24px, 3vw, 44px) var(--content-gap);
+}
+
+.project-grid > .project-card:only-child {
+  width: min(100%, 660px);
+}
+
+.settings-grid {
+  margin-top: var(--section-gap);
+  gap: var(--section-gap);
+}
+
+button,
+input,
+select,
+summary {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
+.pill:not(.gb),.generate:not(.gb),.menu-grid button:not(.gb),.category-tabs button:not(.gb),.confirm-actions button:not(.gb),.text-button:not(.gb),.export-actions button:not(.gb),.favorite:not(.gb),.close-button:not(.gb) {
+  transition:
+    color 170ms ease,
+    background-color 170ms ease,
+    border-color 170ms ease,
+    box-shadow 170ms ease,
+    opacity 170ms ease,
+    transform 170ms cubic-bezier(.2, .75, .25, 1);
+}
+
+.pill:not(.gb),.generate:not(.gb),.menu-grid button:not(.gb),.category-tabs button:not(.gb),.confirm-actions button:not(.gb) {
+  min-height: var(--control-height);
+  border-radius: var(--control-radius);
+  font-size: var(--text-action);
+  letter-spacing: .01em;
+}
+
+.pill {
+  gap: 12px;
+}
+
+.pill:not(.gb) {
+  padding: 11px 18px;
+}
+
+.pill:hover:not(.gb),.generate:hover:not(.gb),.menu-grid button:hover:not(.gb),.category-tabs button:hover:not(.gb),.confirm-actions button:hover:not(.gb) {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 22px color-mix(in srgb, var(--ink) 9.41%, transparent);
+}
+
+.pill:active:not(.gb),.generate:active:not(.gb),.menu-grid button:active:not(.gb),.category-tabs button:active:not(.gb),.confirm-actions button:active:not(.gb),.text-button:active:not(.gb),.export-actions button:active:not(.gb),.favorite:active:not(.gb),.close-button:active:not(.gb) {
+  transform: translateY(2px) scale(.985);
+  box-shadow: none;
+}
+
+.pill.primary:not(.gb),.pill.dark:not(.gb),.menu-primary:not(.gb) {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.pill.primary:hover:not(.gb),.pill.dark:hover:not(.gb),.menu-primary:hover:not(.gb) {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.pill.accent:not(.gb),.generate:not(.gb) {
+  background: var(--action-primary);
+  border-color: var(--action-primary);
+  color: var(--on-action);
+}
+
+.pill.accent:hover:not(.gb),.generate:hover:not(.gb) {
+  background: var(--action-hover);
+  border-color: var(--action-hover);
+}
+
+.pill.secondary:not(.gb),.menu-grid button.secondary:not(.gb),.category-tabs button.secondary:not(.gb) {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.pill.secondary:hover:not(.gb),.menu-grid button.secondary:hover:not(.gb),.category-tabs button.secondary:hover:not(.gb) {
+  background: var(--soft);
+  border-color: var(--ink);
+}
+
+.pill.text:not(.gb),.text-button:not(.gb),.export-actions button:not(.gb),.card-foot button:not(.gb),.read-more {
+  min-height: 32px;
+  padding: 7px 2px;
+  color: var(--muted);
+}
+
+.pill.text:hover:not(.gb),.text-button:hover:not(.gb),.export-actions button:hover:not(.gb),.card-foot button:hover:not(.gb),.read-more:hover {
+  color: var(--ink);
+  transform: translateX(3px);
+}
+
+.pill.icon,
+.favorite.icon,
+.close-button {
+  width: 38px;
+  display: inline-grid;
+  place-items: center;
+}
+
+.pill.icon:not(.gb),.favorite.icon:not(.gb),.close-button:not(.gb) {
+  min-width: 38px;
+  min-height: 38px;
+  height: 38px;
+  padding: 8px;
+  border-radius: 50%;
+}
+
+.favorite.icon:not(.gb) {
+  color: var(--muted);
+  font-size: 19px;
+}
+
+.favorite.icon:hover:not(.gb),.favorite.icon[aria-pressed="true"]:not(.gb) {
+  color: var(--accent);
+}
+
+button[aria-busy="true"],
+button[data-state="loading"] {
+  cursor: wait;
+}
+
+button[aria-busy="true"]:not(.gb),button[data-state="loading"]:not(.gb) {
+  pointer-events: none;
+}
+
+button[data-state="success"]:not(.gb) {
+  background: var(--success);
+  border-color: var(--success);
+  color: var(--on-success);
+}
+
+button[data-state="error"]:not(.gb) {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: var(--on-danger);
+}
+
+button[data-state="loading"] .small-spinner,
+button[aria-busy="true"] .small-spinner {
+  display: inline-block;
+}
+
+.small-spinner {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid #ffffff66;
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 800ms linear infinite;
+}
+
+.menu-dialog {
+  width: min(470px, calc(100vw - 28px));
+  margin: 114px 4% auto auto;
+  padding: 28px;
+}
+
+.menu-grid button:not(.gb) {
+  min-height: 46px;
+  padding: 12px 15px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+}
+
+.menu-grid button.text:not(.gb) {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--surface) 36%, transparent);
+}
+
+.menu-grid button.text:hover:not(.gb) {
+  background: var(--soft);
+}
+
+.menu-primary:not(.gb) {
+  min-height: 48px;
+  border-radius: 13px;
+}
+
+.confirm-actions button.danger:not(.gb) {
+  background: var(--danger);
+  border-color: var(--danger);
+}
+
+.confirm-actions button.danger:hover:not(.gb) {
+  background: var(--danger-hover);
+  border-color: var(--danger-hover);
+}
+
+.card-foot button[data-state="loading"]:not(.gb) {
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+}
+
+.study-status[data-stage="working"]::before {
+  animation: status-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes status-pulse {
+  50% { opacity: .35; transform: scale(.7); }
+}
+
+:root[data-theme="dark"] input {
+  color: var(--ink);
+  background-color: var(--surface);
+}
+
+:root[data-theme="dark"] .setting-row small,
+:root[data-theme="dark"] .storage-panel p,
+:root[data-theme="dark"] .viewer-note {
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .workspace-grid,
+  .viewer-grid {
+    gap: 24px;
+  }
+
+  .heading-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .heading-actions .pill {
+    flex: 0 1 auto;
+  }
+}
+
+@media (max-width: 650px) {
+  :root {
+    --page-x: 5%;
+    --page-top: 22px;
+    --page-bottom: 34px;
+    --section-gap: 28px;
+  }
+
+  .page {
+    min-height: 0;
+  }
+
+  .page-heading {
+    align-items: flex-start;
+    margin-bottom: 18px;
+  }
+
+  .page-heading h1 {
+    font-size: 35px;
+    letter-spacing: -1px;
+  }
+
+  .heading-actions,
+  .heading-actions .pill {
+    width: 100%;
+  }
+
+  .heading-actions .pill {
+    flex: 1 1 0;
+  }
+
+  .collection-toolbar {
+    align-items: stretch;
+  }
+
+  .collection-toolbar > span {
+    margin-left: 0;
+    align-self: center;
+  }
+
+  .home-actions {
+    gap: 8px;
+  }
+
+  .home-actions .primary-cta {
+    min-width: 146px;
+  }
+
+  .workspace-grid,
+  .viewer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .photo-stage {
+    height: min(68vh, 460px);
+    min-height: 340px;
+  }
+
+  .reference-slot {
+    height: 190px;
+  }
+
+  .menu-dialog {
+    margin: 90px auto auto;
+    padding: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill:hover:not(.gb),.generate:hover:not(.gb),.menu-grid button:hover:not(.gb),.category-tabs button:hover:not(.gb),.project-cover:hover,.archive-open:hover,.reference-slot:hover,.text-button:hover:not(.gb),.read-more:hover {
+    transform: none;
+  }
+
+  .small-spinner,
+  .study-status[data-stage="working"]::before {
+    animation: none;
+  }
+}

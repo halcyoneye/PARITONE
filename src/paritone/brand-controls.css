@@ -1,0 +1,72 @@
+/* Shared workbench controls; screen layouts remain in their own stylesheets. */
+/* Primary, secondary and menu actions share one physical silhouette. */
+.pill:not(.roll-button):not(.gb),.generate:not(.gb),.menu-grid button:not(.roll-button):not(.gb),.category-tabs button:not(.gb),.confirm-actions button:not(.gb),.menu-trigger:not(.gb),.search-trigger:not(.gb),.paritone-control:not(.gb),.paritone-choice:not(.gb) {
+  min-height: var(--pulse-control-height);
+  border: 1px solid var(--pulse-control-line);
+  border-radius: var(--pulse-control-radius);
+  box-shadow: none;
+  letter-spacing: 0.01em;
+  transition:
+    color var(--motion-control) var(--ease-control),
+    background-color var(--motion-control) var(--ease-control),
+    border-color var(--motion-control) var(--ease-control),
+    transform var(--motion-control) var(--ease-control);
+}
+
+.pill:not(.roll-button):not(.gb),.generate:not(.gb),.paritone-control:not(.gb) {
+  padding: 10px 18px;
+}
+
+/* Pulse uses a restrained outline and a bright second face/state. */
+.pill.primary:not(.roll-button):not(.gb),.pill.dark:not(.roll-button):not(.gb),.menu-primary:not(.gb),.confirm-actions button:last-child:not(.gb) {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.pill.primary:not(.roll-button):hover:not(.gb),.pill.dark:not(.roll-button):hover:not(.gb),.menu-primary:hover:not(.gb),.confirm-actions button:last-child:hover:not(.gb) {
+  background: var(--pulse-control-hover);
+  color: var(--pulse-control-hover-ink);
+  border-color: var(--pulse-control-hover-ink);
+  transform: translateY(-1px);
+  box-shadow: none;
+}
+
+.pill.accent:not(.gb),.generate:not(.gb) {
+  background: var(--action-primary);
+  color: var(--on-action);
+  border-color: var(--action-primary);
+}
+
+.pill.accent:hover:not(.gb),.generate:hover:not(.gb) {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+  transform: translateY(-1px);
+  box-shadow: none;
+}
+
+.pill.secondary:not(.roll-button):not(.gb),.menu-grid button:not(.roll-button):not(.gb),.category-tabs button:not(.gb),.confirm-actions button:first-child:not(.gb),.paritone-control:not(.gb),.paritone-choice:not(.gb) {
+  background: color-mix(in srgb, var(--paper) 76%, transparent);
+  color: var(--ink);
+  border-color: var(--pulse-control-line);
+}
+
+.pill.secondary:not(.roll-button):hover:not(.gb),.menu-grid button:not(.roll-button):hover:not(.gb),.category-tabs button:hover:not(.gb),.category-tabs button.secondary:hover:not(.gb),.confirm-actions button:first-child:hover:not(.gb),.paritone-control:hover:not(:disabled):not(.gb),.paritone-choice:hover:not(:disabled):not(.gb) {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+  transform: translateY(-1px);
+  box-shadow: none;
+}
+
+.category-tabs button[aria-pressed="true"]:not(.gb),.category-tabs button[aria-pressed="true"]:hover:not(.gb),.paritone-choice:is([aria-pressed="true"], [aria-selected="true"]):not(.gb),.paritone-choice:is([aria-pressed="true"], [aria-selected="true"]):hover:not(.gb) {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+
+/* Dangerous actions have their own semantic surface in both themes. */
+.confirm-actions button.danger:not(.gb) { background: var(--danger); color: var(--on-danger); border-color: var(--danger); }
+.confirm-actions button.danger:hover:not(.gb) { background: var(--danger-hover); color: var(--on-danger); border-color: var(--danger-hover); }

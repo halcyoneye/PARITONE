@@ -1,0 +1,19 @@
+{
+  "package": "jpeg-js",
+  "version": "0.4.4",
+  "gitHead": "9ccd35fb5f55a6c4f1902ac5b0f270f675750c27",
+  "tarSha256": "269f988267bc71efe58baf97e8b2da064b5bbbbb8b0eab11e2149049935e1160",
+  "files": {
+    "encoder.cjs": "74bae1b2d9ab85066ab8844af0a8d7af1d30cc069fa9f1a3ca60b90426b828aa",
+    "encoder.d.cts": "7335eee98d6b83d2f69f7f6b0f3f0cf9dfb74a415373edc0fa1261b2d94dd443",
+    "encoder.original.cjs": "00bde8df2517eca556669ab6fc27b414e9ba3fc52a0a71e1e37ec7c5f19c3d34",
+    "LICENSE": "c0a8512eabe960492fefd4f287523eb3b5ca1518ca37ef0ec83344cd7f089cb8"
+  },
+  "modifications": [
+    "Direct R/G/B samples and Adobe0/component identifiers",
+    "All components use original luminance quantization and static Huffman tables",
+    "64KiB byte chunks instead of per-byte JS number array",
+    "Do not emit a redundant full FF00 byte when entropy is already byte-aligned"
+  ],
+  "transformScriptSha256": "13f11d142580115bc9d69b7584d3bbd9095fdd1fe85c09aebd0b17fb9f441145"
+}

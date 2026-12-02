@@ -1,0 +1,39 @@
+{
+  "scope": "Neutral SDR core source only; no product adapter or bundled executable",
+  "upstream": "FilmCraft 0.20.1 source snapshot, no Git revision",
+  "license": "MIT OR Apache-2.0",
+  "files": {
+    "crates/render/src/image.rs": "41d6cae0f42b51fe479a3282daf76cd4f01d0180b2e080e16b55f16bee641947",
+    "crates/render/src/color_match.rs": "51ee104c28df393d14b198b7e1c67b8bab6fe248311fdc4514e3b04c5c814702",
+    "crates/render/src/effects.rs": "6eeb1166ffeaec8f035ac0e3a56362583d9d21dfb8983a97e2dd6ae0a57ca5bc",
+    "crates/color/src/lib.rs": "4f587c324be057bbfe45c0b79125ed8348110b2eb9ba2ccc2a7331e9985f8ca7",
+    "crates/render/src/lumetri_cube.rs": "800e1f048d74796bd3fe5c827abd8af900aef8f50343579e9a5ed38f284fd8a1",
+    "crates/project/src/effect.rs": "e765eccd60d9a480d73b44bb3baba2873369e45971d44632b1b337e4ad487cfc",
+    "crates/color/src/grade.rs": "2708c61c5748f932e2da29da915af9168b0c37a9b278b7686c872d76cbc50991",
+    "crates/render/src/gpufx.rs": "9d16ce0288ab11a8ab81ffcfffbc5c850bbe703f41f6582a4bfd68a5ad3d89e9",
+    "NOTICE": "717a46e0fed6b8381cde394291c51d257db53ab9a0de333fcaa515a7a1ca5eec",
+    "LICENSE-MIT": "d2d8416f0883694c23b473e26372506e9e11f5f41b55a92b7388dab921d9a207",
+    "LICENSE-APACHE": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+  },
+  "mapping": {
+    "src/color_match.rs": [
+      "crates/render/src/color_match.rs"
+    ],
+    "src/image.rs": [
+      "crates/render/src/image.rs"
+    ],
+    "src/grade.rs": [
+      "crates/render/src/effects.rs",
+      "crates/render/src/gpufx.rs",
+      "crates/render/src/lumetri_cube.rs",
+      "crates/color/src/lib.rs",
+      "crates/color/src/grade.rs",
+      "crates/project/src/effect.rs"
+    ]
+  },
+  "changes": [
+    "project/tick/base replaced by neutral typed grade",
+    "rayon row loops replaced by serial row loops",
+    "only neutral SDR default sections and solved wheels/saturation retained"
+  ]
+}

@@ -1,0 +1,55 @@
+:root:has(> body > #startup-intro),
+:root:has(> body > #startup-intro) :is(body, #content) { overflow:hidden; }
+.startup-intro { position:fixed; inset:0; z-index:10000; pointer-events:none; overflow:hidden; animation:intro-exit 230ms 2440ms ease-in-out both; }
+.startup-intro__backdrop { position:absolute; inset:0; background:var(--paper,#F1EFF3); }
+.startup-intro__position { position:absolute; left:50%; top:48%; width:min(404px,80vw,125vh); translate:-50% -50%; display:grid; justify-items:center; gap:12px; }
+.startup-intro__mark { position:relative; width:40%; aspect-ratio:1; }
+.intro-landscape,.startup-intro__symbol { position:absolute; inset:0; display:block; width:100%; height:100%; }
+.intro-landscape { overflow:visible; color:#824147; animation:intro-retire 1ms 1290ms step-end both; }
+:root[data-theme="dark"] .intro-landscape { color:#FFD39B; }
+.intro-ridge-ink { fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-dasharray:1 1; animation:intro-trace 620ms 10ms cubic-bezier(.3,0,.32,1) both, intro-ridge-fade 280ms 720ms ease-out both; }
+.intro-ground { animation:intro-appear 380ms 360ms ease-in-out both; }
+.intro-sky { animation:intro-appear 490ms 565ms ease-out both; }
+.intro-leaf { transform-box:view-box; transform-origin:50% 49%; }
+.intro-leaf--warm { animation:intro-warm-fold 760ms 390ms both; }
+.intro-leaf--cool { animation:intro-cool-fold 770ms 465ms both; }
+.startup-intro__symbol { animation:intro-appear 1ms 1290ms step-end both; }
+.startup-intro__wordmark { width:100%; position:relative; aspect-ratio:724/124; }
+.intro-lettering,.startup-intro__wordmark > img { position:absolute; inset:0; width:100%; height:100%; }
+/* The masked plate and final print are the same SVG. A short ink-in only fills tiny remaining serif tips. */
+.startup-intro__wordmark > img { animation:intro-appear 85ms 2100ms ease-out both; }
+.intro-lettering { animation:intro-retire 1ms 2185ms step-end both; }
+.ink-run { stroke-dasharray:1 1; animation:intro-write var(--duration) var(--start) cubic-bezier(.36,.05,.24,1) both; }
+.ink-p { --start:545ms; --duration:285ms; }
+.ink-a { --start:695ms; --duration:275ms; }
+.ink-a-bar { --start:845ms; --duration:150ms; }
+.ink-ar { --start:875ms; --duration:330ms; }
+.ink-r-foot { --start:966ms; --duration:140ms; }
+.ink-ri { --start:1145ms; --duration:285ms; }
+.ink-it { --start:1370ms; --duration:165ms; }
+.ink-t  { --start:1475ms; --duration:170ms; }
+.ink-to { --start:1485ms; --duration:300ms; }
+.ink-ne { --start:1685ms; --duration:340ms; }
+.ink-n-stem { --start:1840ms; --duration:160ms; }
+.ink-e-finish { --start:1940ms; --duration:160ms; }
+.startup-intro__caption { margin:0; text-align:center; color:var(--muted,#68606F); font:500 10px PInter,Arial,sans-serif; letter-spacing:.24em; animation:intro-appear 280ms 1820ms ease-out both; }
+.startup-intro,#startup-intro * { animation-play-state:var(--intro-play,paused); }
+.startup-intro[data-playback="playing"] { --intro-play:running; }
+:root[data-startup-intro="playing"] .app-header .brand-art { opacity:0; }
+@media (prefers-reduced-motion:reduce) { #startup-intro { display:none; } }
+:root[data-reduced="true"] #startup-intro { display:none; }
+
+@keyframes intro-trace { from {stroke-dashoffset:1} to {stroke-dashoffset:0} }
+@keyframes intro-write { 0% {stroke-dashoffset:1; opacity:0} 2% {opacity:1} 100% {stroke-dashoffset:0; opacity:1} }
+@keyframes intro-ridge-fade { from {opacity:1} to {opacity:0} }
+@keyframes intro-warm-fold {
+  0% {transform:translateX(2%) skewY(-20deg); animation-timing-function:cubic-bezier(.42,0,.23,1)}
+  74% {transform:skewY(1.5deg); animation-timing-function:ease-out} 100% {transform:none}
+}
+@keyframes intro-cool-fold {
+  0% {transform:translateX(-2%) skewY(27deg); animation-timing-function:cubic-bezier(.46,0,.2,1)}
+  74% {transform:skewY(-2deg); animation-timing-function:ease-out} 100% {transform:none}
+}
+@keyframes intro-appear { from {opacity:0} to {opacity:1} }
+@keyframes intro-retire { from {opacity:1} to {opacity:0} }
+@keyframes intro-exit { from {opacity:1} to {opacity:0} }

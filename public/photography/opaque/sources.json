@@ -1,0 +1,156 @@
+{
+  "source": "User-provided OPAQUE project / opaque-projects/index.html",
+  "sheetURL": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261106_084005_ab0d1fcf-a93f-4e32-a277-1523e1768fbe.png&w=2400&q=88",
+  "sheetSha256": "a39641e0a7dde2bd7db4f2aa259c64a081a605c23a3bbc700c3d7fdab0250d3e",
+  "sheetSize": [
+    2400,
+    1792
+  ],
+  "crop": "Original cellRect; 4 columns x 3 rows; CW .2425 CG .01 RH .3244 RG .0134 SW 2336 SH 1744",
+  "images": [
+    {
+      "id": "opaque-velvet-mouth",
+      "name": "Velvet Mouth",
+      "file": "velvet-mouth.webp",
+      "rect": {
+        "left": 0,
+        "top": 0,
+        "width": 582,
+        "height": 581
+      },
+      "sha256": "f6da663cf3a5d879a14656c53780f73fda02c14dd3a1937b307cfa2ab7535b1e"
+    },
+    {
+      "id": "opaque-cumulus",
+      "name": "Cumulus",
+      "file": "cumulus.webp",
+      "rect": {
+        "left": 606,
+        "top": 0,
+        "width": 582,
+        "height": 581
+      },
+      "sha256": "17cfbee12c1b50b46dc10c0eb5e600783ea5701cc91a9b49a9fbd4c3e4d7ce31"
+    },
+    {
+      "id": "opaque-no-signal",
+      "name": "No Signal",
+      "file": "no-signal.webp",
+      "rect": {
+        "left": 1212,
+        "top": 0,
+        "width": 582,
+        "height": 581
+      },
+      "sha256": "5fb5d73040f7ef9e4f2703a217fc683311f2f3893b5abc8f0690c01d33468ab1"
+    },
+    {
+      "id": "opaque-still-life",
+      "name": "Still Life",
+      "file": "still-life.webp",
+      "rect": {
+        "left": 1818,
+        "top": 0,
+        "width": 582,
+        "height": 581
+      },
+      "sha256": "d0b7dfebe00e126b3db5ae3ee5fb473a0415948924ee4e9977756f74fd71c143"
+    },
+    {
+      "id": "opaque-memories",
+      "name": "Memories",
+      "file": "memories.webp",
+      "rect": {
+        "left": 0,
+        "top": 605,
+        "width": 582,
+        "height": 581
+      },
+      "sha256": "7ff4b7f4cba3925c79a88a0e343288cb8225c25f244f3f0e6a4acd7aac78ac27"
+    },
+    {
+      "id": "opaque-shadowplay",
+      "name": "Shadowplay",
+      "file": "shadowplay.webp",
+      "rect": {
+        "left": 606,
+        "top": 605,
+        "width": 582,
+        "height": 581
+      },
+      "sha256": "8b3d8f0f0c3316ea0a04e097aba2a94dc851ef1eb40168f1e67c5af5e71126b1"
+    },
+    {
+      "id": "opaque-mercury",
+      "name": "Mercury",
+      "file": "mercury.webp",
+      "rect": {
+        "left": 1212,
+        "top": 605,
+        "width": 582,
+        "height": 581
+      },
+      "sha256": "dc910f8746eff3eb73f9a72458040be81d24b19eab46dec516efe66b55f67884"
+    },
+    {
+      "id": "opaque-abyss",
+      "name": "Abyss",
+      "file": "abyss.webp",
+      "rect": {
+        "left": 1818,
+        "top": 605,
+        "width": 582,
+        "height": 581
+      },
+      "sha256": "9a3b5d74f21b5779c1efef8db38d142485a16066668d2e84028559e2b8237a93"
+    },
+    {
+      "id": "opaque-concrete-poem",
+      "name": "Concrete Poem",
+      "file": "concrete-poem.webp",
+      "rect": {
+        "left": 0,
+        "top": 1211,
+        "width": 582,
+        "height": 581
+      },
+      "sha256": "86bc6c7c3b0cd0268d764b0c8b7054c63329404f432a7da6409e8b5f65a2ef3f"
+    },
+    {
+      "id": "opaque-prism",
+      "name": "Prism",
+      "file": "prism.webp",
+      "rect": {
+        "left": 606,
+        "top": 1211,
+        "width": 582,
+        "height": 581
+      },
+      "sha256": "e08e027cbc1edece7540c75476d8fed031603a15bb7185d395cb49d728a31f4b"
+    },
+    {
+      "id": "opaque-headlights",
+      "name": "Headlights",
+      "file": "headlights.webp",
+      "rect": {
+        "left": 1212,
+        "top": 1211,
+        "width": 582,
+        "height": 581
+      },
+      "sha256": "da0943c9910188aa4b3dfd74bbd4f9178a484a3fbfd6aa999036b987342e383c"
+    },
+    {
+      "id": "opaque-tide",
+      "name": "Tide",
+      "file": "tide.webp",
+      "rect": {
+        "left": 1818,
+        "top": 1211,
+        "width": 582,
+        "height": 581
+      },
+      "sha256": "6fb44eee6b82108009f7ae93b5fcbb122668edbd342ebaea6db4ea1c01e372a8"
+    }
+  ]
+}

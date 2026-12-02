@@ -1,0 +1,321 @@
+/* Shared brand foundation for the workbench and independent guide. */
+@font-face {
+  font-family: PInter;
+  src: url("/fusion/fonts/pinter-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: PInter;
+  src: url("/fusion/fonts/pinter-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PInter Tight";
+  src: url("/fusion/fonts/pinter-tight-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Serif";
+  src: url("/fusion/fonts/source-serif-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+:root {
+  /* One shared color authority for both windows and all rendering layers. */
+  --paper: #F1EFF3;
+  --surface: #FAF9FC;
+  --surface-raised: #FFFFFF;
+  --soft: #E9E5ED;
+  --ink: #29232F;
+  --muted: #68606F;
+  --line: #D3CBDC;
+  --control-edge: #897B94;
+  --glass-thin-face: color-mix(in srgb, var(--paper) 63%, var(--surface-raised));
+  --glass-thin-tint: 91%;
+  --glass-home-tint: 77%;
+  --glass-thin-blur: 8px;
+  --glass-home-blur: 12px;
+  --glass-floating-face: var(--surface-raised);
+  --glass-floating-tint: 94%;
+  --glass-floating-blur: 16px;
+  --glass-work-face: var(--surface);
+  /* All glass uses the same upper light, lower edge and satin face. */
+  --glass-light: #ffffffe8;
+  --glass-shade: color-mix(in srgb, var(--shadow-ink) 24%, transparent);
+  --glass-sheen:
+    radial-gradient(ellipse 59% 85% at 29% 0%, color-mix(in srgb, var(--glass-light) 37%, transparent), transparent 93%),
+    linear-gradient(168deg, color-mix(in srgb, var(--glass-light) 17%, transparent), transparent 54%, color-mix(in srgb, var(--glass-shade) 29%, transparent));
+  --glass-rim: linear-gradient(174deg, var(--glass-light), transparent 38% 58%, var(--glass-shade));
+  --glass-bevel: inset 0 1px 0 color-mix(in srgb, var(--glass-light) 62%, transparent), inset 0 -1px 1px var(--glass-shade);
+  --glass-border: color-mix(in srgb, var(--control-edge) 83%, var(--line));
+  --glass-tool-face: color-mix(in srgb, var(--glass-thin-face) 77%, var(--material-lilac));
+  --glass-tool: var(--glass-sheen), var(--glass-tool-face);
+  --glass-action: var(--glass-sheen), color-mix(in srgb, var(--glass-action-coat) 66%, transparent);
+  --glass-action-coat: color-mix(in srgb, var(--glass-work-face) 70%, var(--material-iris));
+  --glass-selection: var(--glass-sheen), var(--selected-surface);
+  --glass-track: color-mix(in srgb, var(--ink) 4%, transparent);
+  --glass-low-shadow: 0 1px 2px color-mix(in srgb, var(--shadow-ink) 14%, transparent);
+  --glass-float-shadow: var(--glass-bevel), 0 12px 34px color-mix(in srgb, var(--scrim) 25%, transparent);
+  --glass-float: var(--glass-sheen), color-mix(in srgb, var(--glass-floating-face) var(--glass-floating-tint), transparent);
+  --glass-float-filter: blur(var(--glass-floating-blur)) saturate(1.08);
+  --glass-dialog-filter: blur(4px) saturate(1.08);
+  --window-caption: color-mix(in srgb, var(--paper) 70%, var(--action-primary));
+  --action-primary: #70518F;
+  --action-hover: #62447F;
+  --action-pressed: #53386D;
+  --on-action: #FFFFFF;
+  --brand-plum: #49334F;
+  --brand-wisteria: #9580AF;
+  --brand-lilac: #C8B7DE;
+  --selected-surface: #E8E0EF;
+  --selected-ink: #49345F;
+  --focus-ring: #765293;
+  --danger: #9E374A;
+  --danger-hover: #842C3E;
+  --danger-text: #9E374A;
+  --danger-soft: #F5E3E7;
+  --on-danger: #FFFFFF;
+  --success: #32674E;
+  --success-soft: #E2EEE7;
+  --on-success: #FFFFFF;
+  --warning: #79540D;
+  --warning-soft: #F4EAD1;
+  --on-warning: #FFFFFF;
+  --shadow-ink: #29232F;
+  --scrim: #19151F;
+  --scan-core: #70518F;
+  --scan-edge: #B299CB;
+  --particle-1: #49334F;
+  --particle-2: #70518F;
+  --particle-3: #82649F;
+  --particle-4: #9580AF;
+  --particle-5: #AC96C5;
+  --particle-6: #C8B7DE;
+  --particle-7: #E8E0EF;
+  --material-plum: #A180B5;
+  --material-iris: #9787C4;
+  --material-lilac: #D7C4EE;
+  --material-white: #FFFFFF;
+  /* Jewel tones enrich editorial accents; button coatings retain their transparency. */
+  --jewel-plum: #4A285F;
+  --jewel-violet: #643B91;
+  --jewel-iris: #51458B;
+  --jewel-orchid: #754583;
+  --on-jewel: #FFFFFF;
+  --material-coat-plum: color-mix(in srgb, var(--material-plum) 24%, transparent);
+  --material-coat-iris: color-mix(in srgb, var(--material-iris) 16%, transparent);
+  --material-coat-lilac: color-mix(in srgb, var(--material-lilac) 44%, transparent);
+  --gradient-glass: linear-gradient(118deg, var(--material-coat-plum), var(--material-coat-iris) 48%, var(--material-coat-lilac));
+  --gradient-selected: linear-gradient(118deg, color-mix(in srgb, var(--selected-surface) 82%, var(--brand-lilac)), var(--selected-surface) 52%, color-mix(in srgb, var(--selected-surface) 94%, var(--brand-plum)));
+  --gradient-action: linear-gradient(112deg, var(--jewel-plum), var(--jewel-violet) 48%, var(--jewel-iris) 74%, var(--jewel-orchid));
+  --gradient-range: linear-gradient(90deg, var(--jewel-violet), #9670B2 56%, #7462A5);
+  --gradient-panel: linear-gradient(132deg, color-mix(in srgb, var(--surface) 86%, var(--material-lilac)), var(--surface) 48%, color-mix(in srgb, var(--surface) 92%, var(--material-iris)));
+  --gradient-edge: linear-gradient(110deg, var(--brand-lilac), var(--brand-wisteria) 25%, color-mix(in srgb, var(--line) 60%, transparent) 52%, var(--material-iris) 78%, var(--brand-lilac));
+  --title-plum: #59345F;
+  --title-iris: #62509B;
+  --title-orchid: #855084;
+  --gradient-title: linear-gradient(105deg, var(--title-plum), var(--title-iris) 48%, var(--title-orchid));
+  --ambient-lilac: color-mix(in srgb, var(--material-lilac) 52%, transparent);
+  --ambient-iris: color-mix(in srgb, var(--material-iris) 24%, transparent);
+  --ambient-orchid: color-mix(in srgb, var(--jewel-orchid) 12%, transparent);
+  /* Channel identity is scientific information, independent of the brand accent. */
+  --channel-red: #B34C52;
+  --channel-green: #466A4E;
+  --channel-blue: #4D6689;
+  --accent: var(--action-primary);
+  --accent-ink: var(--action-primary);
+  /* Compatibility for older consumers; new code uses semantic action tokens. */
+  --orange: var(--action-primary);
+  --on-orange: var(--on-action);
+	--text-meta: 12px;
+	--text-body: 13px;
+	--text-action: 13px;
+	--field-height: 42px;
+	--field-height-compact: 36px;
+	--photo-neutral: #808080;
+	--line-meta: 1.45;
+	--line-body: 1.6;
+	--page-x: clamp(20px, 4.2vw, 72px);
+	--page-top: clamp(22px, 3vw, 44px);
+	--page-bottom: clamp(30px, 4vw, 58px);
+	--content-gap: clamp(18px, 2.2vw, 30px);
+	--section-gap: clamp(24px, 3vw, 48px);
+	--control-height: 44px;
+	--control-radius: 14px;
+	--space-1: 4px;
+	--space-2: 8px;
+	--space-3: 12px;
+	--space-4: 16px;
+	--space-5: 24px;
+	--space-6: 32px;
+	--radius-sm: 4px;
+	--radius-md: 6px;
+	--radius-card: 10px;
+	--radius-lg: 18px;
+	--radius-pill: 999px;
+	--shadow-none: none;
+	--shadow-popup: 0 12px 30px color-mix(in srgb, var(--shadow-ink) 11%, transparent);
+	--z-content: 1;
+	--z-sticky: 2;
+	--z-header: 8;
+	--motion-control: 170ms;
+	--ease-control: ease;
+	--pulse-control-height: 44px;
+	--pulse-control-radius: var(--radius-pill);
+	--pulse-control-line: color-mix(in srgb, var(--ink) 82%, transparent);
+	--pulse-control-hover: var(--selected-surface);
+	--pulse-control-hover-ink: var(--selected-ink);
+  --stage-paper: var(--paper);
+  --stage-ink: var(--ink);
+  --stage-muted: var(--muted);
+  --stage-orange: var(--action-primary);
+  --stage-glass: color-mix(in srgb, var(--surface) 55%, transparent);
+  --stage-border: var(--line);
+  --stage-editorial: var(--brand-plum);
+  --stage-editorial-copy: var(--brand-plum);
+  --stage-popup-shadow: var(--shadow-popup);
+}
+:root[data-theme="dark"] {
+  --paper: #1D1B21;
+  --surface: #2A2530;
+  --surface-raised: #342D3C;
+  --soft: #38313F;
+  --ink: #F3EFF7;
+  --muted: #BDB3C8;
+  --line: #51465D;
+  --control-edge: #8F7E9F;
+  --action-primary: #BDA5D8;
+  --action-hover: #CCB7E2;
+  --action-pressed: #A98BC9;
+  --on-action: #241B30;
+  --brand-plum: #D1B6D1;
+  --brand-wisteria: #A991C2;
+  --brand-lilac: #D7C4EE;
+  --selected-surface: #3C304B;
+  --selected-ink: #E1D2F0;
+  --focus-ring: #D2B8EC;
+  --danger: #EBA4B2;
+  --danger-hover: #F1BAC6;
+  --danger-text: #EBA4B2;
+  --danger-soft: #412A35;
+  --on-danger: #301C24;
+  --success: #A2D5B6;
+  --success-soft: #25392E;
+  --on-success: #182C21;
+  --warning: #E3C487;
+  --warning-soft: #3B3325;
+  --on-warning: #2C2312;
+  --scan-core: #BDA5D8;
+  --scan-edge: #D7C4EE;
+  --particle-1: #82649F;
+  --particle-2: #A184BF;
+  --particle-3: #B49BD0;
+  --particle-4: #BDA5D8;
+  --particle-5: #CCB7E2;
+  --particle-6: #D7C4EE;
+  --particle-7: #E8E0EF;
+  --material-plum: #BB99CE;
+  --material-iris: #B3A2D3;
+  --material-lilac: #DECAF2;
+  --jewel-plum: #513068;
+  --jewel-violet: #6D469C;
+  --jewel-iris: #5F56A4;
+  --jewel-orchid: #825793;
+  --material-coat-plum: color-mix(in srgb, var(--material-plum) 14%, transparent);
+  --material-coat-iris: color-mix(in srgb, var(--material-iris) 10%, transparent);
+  --material-coat-lilac: color-mix(in srgb, var(--material-lilac) 22%, transparent);
+  --gradient-range: linear-gradient(90deg, #AE8AD3, #D3A6DC 56%, #B6ADE9);
+  --title-plum: #E9CEEF;
+  --title-iris: #BBA7E5;
+  --title-orchid: #DDAED2;
+  --ambient-lilac: color-mix(in srgb, var(--material-lilac) 14%, transparent);
+  --ambient-iris: color-mix(in srgb, var(--material-iris) 18%, transparent);
+  --ambient-orchid: color-mix(in srgb, var(--material-plum) 12%, transparent);
+  --channel-red: #E79DA1;
+  --channel-green: #93B69A;
+  --channel-blue: #9AB4D5;
+  color: var(--ink);
+  color-scheme: dark;
+}
+
+/* Change the color inputs, not the opacity, geometry, or optics of their consumers. */
+:root[data-accent-palette]:not([data-accent-palette="paritone-purple"]) {
+  /* Start from neutral grays, not the default purple surfaces. */
+  --paper: color-mix(in srgb, #F2F2F2 97%, var(--palette-primary));
+  --surface: color-mix(in srgb, #FAFAFA 98%, var(--palette-primary));
+  --soft: color-mix(in srgb, #EEEEEE 92%, var(--palette-primary));
+  --ink: color-mix(in srgb, #242424 94%, var(--palette-primary));
+  --muted: color-mix(in srgb, #666666 88%, var(--palette-primary));
+  --line: color-mix(in srgb, #D6D6D6 86%, var(--palette-primary));
+  --control-edge: color-mix(in srgb, #888888 65%, var(--palette-primary));
+  --shadow-ink: #242424;
+  --scrim: #181818;
+  --action-primary: var(--palette-primary);
+  --action-hover: color-mix(in srgb, var(--palette-primary) 90%, black);
+  --action-pressed: color-mix(in srgb, var(--palette-primary) 84%, black);
+  --focus-ring: var(--palette-focus);
+  --selected-surface: color-mix(in srgb, var(--surface) 88%, var(--palette-primary));
+  --selected-ink: var(--ink);
+  --brand-plum: var(--palette-primary);
+  --brand-wisteria: var(--palette-glass);
+  --brand-lilac: color-mix(in srgb, var(--palette-glass) 65%, white);
+  --material-plum: var(--palette-glass);
+  --material-iris: color-mix(in srgb, var(--palette-glass) 80%, var(--palette-primary));
+  --material-lilac: color-mix(in srgb, var(--palette-glass) 55%, white);
+  --jewel-plum: color-mix(in srgb, var(--palette-deep) 84%, black);
+  --jewel-violet: var(--palette-deep);
+  --jewel-iris: color-mix(in srgb, var(--palette-deep) 90%, black);
+  --jewel-orchid: color-mix(in srgb, var(--palette-deep) 95%, white);
+  --title-plum: var(--palette-primary);
+  --title-iris: var(--palette-focus);
+  --title-orchid: color-mix(in srgb, var(--palette-primary) 70%, var(--palette-focus));
+  --gradient-range: linear-gradient(90deg, var(--action-primary), var(--focus-ring) 56%, var(--action-primary));
+  --scan-core: var(--palette-primary);
+  --scan-edge: var(--palette-glass);
+  --particle-1: var(--jewel-plum);
+  --particle-2: var(--action-primary);
+  --particle-3: var(--focus-ring);
+  --particle-4: var(--brand-wisteria);
+  --particle-5: var(--material-iris);
+  --particle-6: var(--brand-lilac);
+  --particle-7: var(--material-lilac);
+}
+:root[data-theme="dark"][data-accent-palette]:not([data-accent-palette="paritone-purple"]) {
+  --paper: color-mix(in srgb, #191919 97%, var(--palette-primary));
+  --surface: color-mix(in srgb, #232323 94%, var(--palette-primary));
+  --surface-raised: color-mix(in srgb, #2C2C2C 92%, var(--palette-primary));
+  --soft: color-mix(in srgb, #303030 91%, var(--palette-primary));
+  --ink: color-mix(in srgb, #F4F4F4 96%, var(--palette-primary));
+  --muted: color-mix(in srgb, #B8B8B8 85%, var(--palette-primary));
+  --line: color-mix(in srgb, #404040 90%, var(--palette-primary));
+  --control-edge: color-mix(in srgb, #767676 72%, var(--palette-primary));
+  --on-action: #212121;
+  --action-hover: color-mix(in srgb, var(--palette-primary) 88%, white);
+  --action-pressed: color-mix(in srgb, var(--palette-primary) 92%, black);
+  --selected-surface: color-mix(in srgb, var(--surface) 82%, var(--palette-primary));
+}
+
+:root[data-theme="dark"] {
+  --glass-light: color-mix(in srgb, var(--material-lilac) 54%, transparent);
+  --glass-shade: #00000066;
+  --glass-tool-face: color-mix(in srgb, var(--glass-work-face) 93%, var(--material-iris));
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass-tool: var(--glass-work-face);
+    --glass-action: var(--glass-tool-face);
+    --glass-selection: var(--selected-surface);
+    --glass-track: var(--soft);
+    --glass-bevel: inset 0 0 0 0 transparent;
+    --glass-rim: none;
+    --glass-float: var(--glass-floating-face);
+    --glass-float-filter: none;
+    --glass-dialog-filter: none;
+  }
+}
+::selection { background: var(--selected-surface); color: var(--selected-ink); }
+html { scrollbar-color: var(--brand-wisteria) var(--soft); }

@@ -1,0 +1,21 @@
+node_modules/
+.build/
+.typography-sources.local.json
+dist/
+desktop/generated/
+release/
+.env
+.env.*
+!.env.example
+*.log
+
+# Local design review evidence and isolated Electron profiles.
+/.design-audit-*/
+/.design-fix-*/
+/verification/
+
+# Licensed promo assets and rendered media are delivered separately.
+/tools/promo/studio/fonts/
+/tools/promo/studio/plates/
+/tools/promo/studio/out/
+/tools/promo/records/**/*.mp4

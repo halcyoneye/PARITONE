@@ -1,0 +1,46 @@
+{
+  "source": "Tech Commercial Dynamic Groove.mp3",
+  "source_sha256": "b569aa08d5718cf1709aa3a561bd2ee88d9c7b512af1a86df4eff50b54a3ad95",
+  "source_in_seconds": 0.10366666666666667,
+  "source_out_seconds": 61.42033333333333,
+  "reference_transient_seconds": 60.537,
+  "signature_frame": 3626,
+  "rate": 1,
+  "ui_sfx": "tools/promo/studio/out/qa/motion29-spectrum-score/ui-sfx.wav",
+  "frames": 3679,
+  "full_decode": true,
+  "picture_packets_and_timestamps_identical": true,
+  "audio_sync": [
+    {
+      "frame": 429,
+      "audio_offset_samples": 0,
+      "correlation": 0.99996
+    },
+    {
+      "frame": 2400,
+      "audio_offset_samples": 0,
+      "correlation": 0.99974
+    },
+    {
+      "frame": 2780,
+      "audio_offset_samples": 0,
+      "correlation": 0.99996
+    },
+    {
+      "frame": 2805,
+      "audio_offset_samples": 0,
+      "correlation": 0.9999
+    },
+    {
+      "frame": 3632,
+      "audio_offset_samples": 0,
+      "correlation": 1.0
+    }
+  ],
+  "loudness": {
+    "integrated_lufs": -14.1,
+    "lra_lu": 3.2,
+    "true_peak_dbtp": -3.0
+  },
+  "sha256": "e99551b40c4546bcd9b052edd0a0c0876246582c4dd1e35600c7178226096b54"
+}

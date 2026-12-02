@@ -1,0 +1,93 @@
+import assert from 'node:assert/strict';
+import {app,BrowserWindow,dialog} from 'electron';
+import {mkdir,writeFile,readFile,readdir} from 'node:fs/promises';
+import {join,resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {setTimeout as sleep} from 'node:timers/promises';
+import sharp from 'sharp';
+
+const [rootArg,profileArg]=process.argv.slice(2),root=resolve(rootArg),profile=resolve(profileArg);
+app.setPath('userData',profile);app.setPath('sessionData',profile);
+process.env.PARITONE_LOCAL_TYPOGRAPHY='0';
+app.on('browser-window-created',(_,w)=>{
+  w.setSkipTaskbar(true);w.setOpacity(0);w.setIgnoreMouseEvents(true);w.setPosition(-16000,-16000);
+  w.show=()=>w.showInactive();w.focus=()=>{};
+});
+const load=path=>import(pathToFileURL(join(root,'desktop',path)).href);
+const {digest}=await load('task-ledger.mjs');
+const {processingIdentity,taskRecipeHash}=await load('processing-identity.mjs');
+const {identityLut,toCube}=await load('generated/color-engine.mjs');
+const {rawIdentity}=await load('raw-service.mjs');
+const raw={componentFingerprint:(await rawIdentity()).fingerprint,colorPolicy:1};
+const processorFingerprint=(await processingIdentity()).fingerprint;
+const png=await sharp({create:{width:32,height:32,channels:3,background:'#8a7364'}}).png().toBuffer();
+const output=join(profile,'output'),processing=join(profile,'processing');
+await mkdir(output,{recursive:true});await mkdir(processing,{recursive:true});
+const input=join(profile,'source.png'),report=join(profile,'task-report.json');
+dialog.showSaveDialog=async()=>({canceled:false,filePath:report});
+await writeFile(input,png);
+const base={taskVersion:2,engineVersion:6,raw,processorFingerprint,mode:'fixed',spec:{format:'png'},output,
+  cube:toCube(identityLut(2),'History fixture'),recipe:{engineVersion:6,cubeVersion:2,colorSpace:'srgb'}};
+const task={...base,id:'completed',name:'History fixture',state:'completed-with-errors',recipeHash:taskRecipeHash(base),items:[]};
+for(const id of ['one','two','three']){
+  const file=join(output,`${id}_PARITONE.png`),receipt=join(processing,`${id}.json`);
+  await writeFile(receipt,JSON.stringify({inputHash:digest(png),context:task.recipeHash,hashes:[digest(png)]}));
+  if(id==='three')await writeFile(file,png);
+  task.items.push({id,name:`${id}.png`,path:input,state:'success',output:file,receipt,fingerprint:{hash:digest(png)}});
+}
+task.items.push({id:'failed',name:'failed.png',path:input,state:'failed',error:'keep failure'});
+await writeFile(join(processing,'tasks.json'),JSON.stringify([task,{...task,id:'paused',state:'paused',items:[task.items[0]]}]));
+const checks=[];
+const timer=setTimeout(()=>app.exit(2),55000);
+async function until(fn){for(let i=0;i<400;i++){const v=await fn();if(v)return v;await sleep(60);}throw Error(`Timeout: ${fn}`);}
+await load('main.mjs');
+void app.whenReady().then(async()=>{try{
+  const w=await until(()=>BrowserWindow.getAllWindows().find(w=>w.webContents.getURL()==='app://paritone/index.html'));
+  const js=s=>w.webContents.executeJavaScript(s);
+  const ipc=(action,extra={})=>js(`window.paritoneDesktopHost.image(${JSON.stringify({action,id:task.id,...extra})})`);
+  const readReport=async()=>{await ipc('batch-report');return JSON.parse(await readFile(report,'utf8'));};
+  await until(()=>js(`document.body.dataset.ready==='true'`));
+  await js(`document.querySelector('.app-header [data-go="batchTasks"]').click()`);
+  await until(()=>js(`document.querySelector('[data-task="completed"]')?.innerText.includes('输出待核验')`));
+  assert.equal((await readReport()).outputVerification.state,'unchecked');
+  assert.equal((await ipc('task-summaries')).tasks.find(t=>t.id==='paused').success,0);
+  checks.push('Completed keeps historical count and unchecked report; paused task recovery is unchanged.');
+  await js(`document.querySelector('[data-task="completed"] summary').click()`);
+  await until(()=>js(`document.querySelector('[data-task="completed"]')?.innerText.includes('输出缺失')`));
+  assert.deepEqual((await readReport()).outputVerification.items.map(i=>i.status),['missing','missing','verified']);
+  const one=task.items[0].output,two=task.items[1].output,three=task.items[2].output;
+  await writeFile(one,'external replacement');
+  await assert.rejects(ipc('batch-remake-output',{itemId:'one',expected:'missing'}),/状态已变化/);
+  await assert.rejects(ipc('batch-remake-output',{itemId:'one',expected:'changed'}),/重新核验/);
+  assert.equal(await readFile(one,'utf8'),'external replacement');
+  await js(`document.querySelector('[data-task="completed"] summary').click()`);
+  await until(()=>js(`!document.querySelector('[data-task="completed"] details').open`));
+  await js(`document.querySelector('[data-task="completed"] summary').click()`);
+  await until(()=>js(`document.querySelector('[data-task="completed"]')?.innerText.includes('输出已变化')`));
+  const remake=`document.querySelector('[data-task="completed"] [data-item="one"][data-action="batch-remake-output"]')`;
+  await js(`${remake}.focus();${remake}.click()`);
+  await until(()=>js(`!!document.querySelector('dialog[open] button[value="back"]')`));
+  await js(`document.querySelector('dialog[open] button[value="back"]').click()`);
+  await until(()=>js(`document.activeElement===${remake}`));
+  assert.equal((await ipc('tasks')).find(t=>t.id===task.id).state,'completed-with-errors');
+  await js(`${remake}.click()`);
+  await until(()=>js(`!!document.querySelector('dialog[open] button[value="remake"]')`));
+  await js(`document.querySelector('dialog[open] button[value="remake"]').click()`);
+  await until(async()=>{
+    const t=(await ipc('tasks')).find(t=>t.id===task.id);
+    return t.state==='completed-with-errors'&&t.items.find(i=>i.id==='one').output?.endsWith('one_PARITONE-1.png');
+  });
+  assert.equal(await readFile(one,'utf8'),'external replacement');
+  assert.equal((await sharp(join(output,'one_PARITONE-1.png')).metadata()).width,32);
+  assert.deepEqual((await readdir(output)).sort(),['one_PARITONE-1.png','one_PARITONE.png','three_PARITONE.png']);
+  assert.equal((await readReport()).items.find(i=>i.id==='failed').error,'keep failure');
+  assert((await readFile(three)).equals(png));
+  await ipc('batch-verify-outputs');
+  await ipc('batch-remake-output',{itemId:'two',expected:'missing'});
+  await until(async()=>(await ipc('tasks')).find(t=>t.id===task.id).state==='completed-with-errors');
+  assert.equal((await sharp(two).metadata()).width,32);
+  assert.equal(await readFile(one,'utf8'),'external replacement');
+  checks.push('Open/reopen check; stale and unconfirmed status rejected; cancel returns focus; confirmed copy and missing rebuild preserve other outputs and unrelated failed row.');
+  await writeFile(join(profile,'batch-history.json'),JSON.stringify({checks,profile},null,2));
+  clearTimeout(timer);app.quit();
+}catch(error){console.error(error);clearTimeout(timer);app.exit(1);}});

@@ -1,0 +1,231 @@
+/* Route geometry shared across the independently-authored visual layers. */
+:root {
+  --ticker-size: 28px;
+  --header-size: 64px;
+  --screen-height: 100vh;
+  --viewport-gap: 24px;
+  --workspace-top: 20px;
+  --workspace-bottom: 14px;
+  --stage-min: 300px;
+  --stage-max: 720px;
+}
+
+@supports (height: 100dvh) {
+  :root { --screen-height: 100dvh; }
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+/* Only the editing surface scrolls sideways; navigation stays window-wide. */
+body:is([data-mode="archiveHome"], [data-mode="matchWorkspace"], [data-mode="newMatch"], [data-mode="projectViewer"]) #content {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+body { min-height: 100vh; }
+
+@supports (min-height: 100dvh) {
+  body { min-height: 100dvh; }
+}
+
+.app-frame { min-height: 100vh; }
+.app-paper { min-height: calc(100vh - var(--ticker-size)); }
+
+@supports (min-height: 100dvh) {
+  .app-frame { min-height: 100dvh; }
+  .app-paper { min-height: calc(100dvh - var(--ticker-size)); }
+}
+
+body[data-mode="archiveHome"] .app-header {
+  box-sizing: border-box;
+  height: var(--header-size);
+}
+
+.page {
+  min-height: calc(100vh - var(--ticker-size) - var(--header-size));
+}
+
+.workspace.page,
+.viewer.page {
+  min-height: 0;
+}
+
+/* The home artwork is cropped decor; its content remains in normal flow when
+   there is not enough vertical room for the desktop composition. */
+.home-screen {
+  height: max(560px, calc(var(--screen-height) - var(--ticker-size) - var(--header-size) - 24px));
+  min-height: 0;
+  max-height: none;
+  overflow: hidden;
+}
+
+.menu-dialog,
+.search-dialog {
+  box-sizing: border-box;
+  max-height: calc(var(--screen-height) - 32px);
+  overscroll-behavior: contain;
+}
+
+.menu-dialog[open],
+.search-dialog[open] {
+  overflow-y: auto;
+}
+
+/* The result list shortens as a query narrows. Anchor the search dialog at the
+   top it would occupy with the full result set, so the field does not travel
+   while the user types. max-height keeps a taller list scrollable and the
+   dialog inside short screens. */
+@media (min-width: 901px) {
+  .search-dialog[open] {
+    --search-dialog-top: max(16px, calc((100dvh - 605px) / 2));
+    margin-block: var(--search-dialog-top) auto;
+    max-height: calc(100dvh - var(--search-dialog-top) - 16px);
+  }
+}
+
+@media (max-height: 720px) and (min-width: 901px) {
+  body[data-mode="archiveHome"] .app-header {
+    top: 16px;
+    height: 64px;
+  }
+
+  .home-screen {
+    height: max(500px, calc(var(--screen-height) - 94px));
+  }
+
+  .home-eyebrow { top: 92px; }
+  .hero-word { top: 18%; width: min(31vw, 46vh); }
+  .home-editorial { display: none; }
+  .home-copy { bottom: 7%; }
+  .home-copy h2 { font-size: clamp(24px, 2.4vw, 32px); margin-bottom: 8px; }
+  .home-copy p { margin-bottom: 10px; line-height: 1.45; }
+  .home-recent { bottom: 8%; width: 220px; padding: 9px; }
+  .home-recent img { height: 72px; }
+  .home-footer { bottom: 10px; }
+}
+
+@media (max-height: 560px) and (min-width: 651px) {
+  .home-screen { height: max(460px, calc(var(--screen-height) - 94px)); }
+  .hero-word { top: 15%; width: min(28vw, 40vh); }
+  .home-copy { bottom: 5%; }
+  .home-copy h2 { font-size: 23px; }
+  .home-copy p { display: none; }
+  .home-recent { width: 190px; }
+  .home-recent img { height: 56px; }
+  .home-footer { bottom: 4px; font-size: 7px; }
+}
+
+@media (max-height: 620px) and (min-width: 651px) {
+  .menu-dialog,
+  .search-dialog {
+    margin: 16px auto;
+    padding: 18px;
+  }
+
+  .menu-dialog h2 { margin-block: 8px 12px; }
+  .menu-grid { gap: 8px; }
+  .menu-grid button { min-height: 40px; padding-block: 8px; }
+  .menu-dialog > .menu-primary { min-height: 42px; margin-top: 10px; }
+}
+
+@media (max-width: 1099px) {
+  .workspace.page,
+  .viewer.page { min-height: 0; }
+
+  .workspace .page-heading h1,
+  .viewer .page-heading h1 { line-height: 1.2; }
+
+  .workspace-grid,
+  .viewer-grid { grid-template-columns: minmax(0, 1fr); }
+
+  .app-header nav { display: none; }
+
+  .app-header { gap: 10px; }
+
+  .header-tools { margin-left: auto; gap: 8px; }
+
+  .workspace .photo-stage { height: clamp(300px, 56vh, 520px); min-height: 0; }
+  .viewer-stage { height: clamp(300px, 55vh, 560px); min-height: 0; }
+
+  .workspace .recipe,
+  .viewer-controls { max-width: none; max-height: none; overflow: visible; }
+}
+
+@media (max-width: 650px) {
+  .home-screen {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    height: auto;
+    min-height: calc(var(--screen-height) - 26px);
+    padding: 88px 22px 18px;
+  }
+
+  .home-screen .home-eyebrow,
+  .home-screen .hero-word,
+  .home-screen .home-copy,
+  .home-screen .home-recent,
+  .home-screen .home-footer { position: relative; inset: auto; flex: none; width: 100%; max-width: none; margin: 0; }
+  .home-screen .hero-word { width: min(100%, 400px); }
+  .home-screen .sculpture { inset: 190px -27% auto -4%; height: 240px; }
+  .home-screen .doodle-rocket { top: 150px; }
+  .home-screen .doodle-smile { top: 350px; }
+  .home-screen .home-copy {
+    margin-top: 64px;
+  }
+  .home-screen .home-copy p { font-size: 13px; }
+  .home-screen .home-recent { box-sizing: border-box; }
+  .home-screen .home-footer { margin-top: auto; }
+
+  .home-actions {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .menu-dialog,
+  .search-dialog,
+  .archive-detail {
+    box-sizing: border-box;
+    width: min(100% - 24px, 620px);
+    max-width: calc(100vw - 24px);
+    max-height: calc(100vh - 24px);
+    max-height: calc(var(--screen-height) - 24px);
+    margin: auto;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  .menu-dialog { padding: 20px; }
+  .menu-dialog > .menu-primary { width: 100%; }
+}
+
+@media (min-width: 651px) and (max-width: 1000px) and (max-height: 760px) {
+  .home-screen { height: calc(var(--screen-height) - var(--ticker-size)); }
+  .home-screen .home-copy { top: auto; bottom: 6%; }
+  .home-screen .home-recent { bottom: 7%; }
+}
+
+/* Reserve the lower portion for copy and actions on short desktop windows. */
+@media (min-width: 901px) and (max-height: 920px) {
+  .home-screen .hero-word {
+    top: 130px;
+    width: min(34vw, max(260px, calc((var(--screen-height) - 460px) * .9)));
+  }
+}
+
+@media (min-width: 651px) and (max-width: 1000px) {
+  .app-header { padding-inline: 14px; }
+  .search-trigger { min-width: 42px; min-height: 40px; padding: 0 10px; }
+  .menu-trigger { min-height: 40px; padding-inline: 12px; }
+}
+
+@media (max-width: 390px) {
+  :root { --page-x: 16px; }
+  .home-screen .home-copy h2 { font-size: 24px; }
+  .home-screen .home-actions { gap: 6px; }
+}

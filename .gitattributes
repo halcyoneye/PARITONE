@@ -1,0 +1,22 @@
+# Normalize text to LF in the repository and keep the working tree LF.
+# The system-wide core.autocrlf=true would otherwise rewrite every file to CRLF on checkout.
+* text=auto eol=lf
+
+# Binary assets: never diff, never convert.
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.webp binary
+*.avif binary
+*.gif binary
+*.ico binary
+*.mp3 binary
+*.ogg binary
+*.wav binary
+*.mp4 binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.pdf binary
+*.zip binary

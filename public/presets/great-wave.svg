@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" height="655" viewBox="0 0 650 655">
+  <defs>
+    <linearGradient id="grad-great-wave" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#264B73" />
+      <stop offset="33.33333333333333%" stop-color="#5C80A2" />
+      <stop offset="66.66666666666666%" stop-color="#E4D7BE" />
+      <stop offset="100%" stop-color="#264B73" />
+    </linearGradient>
+  </defs>
+  <rect width="650" height="655" fill="url(#grad-great-wave)" />
+  <text x="50%" y="50%" font-family="Arial, sans-serif" font-size="24" fill="white" text-anchor="middle" dominant-baseline="middle" opacity="0.8">
+    GREAT WAVE
+  </text>
+</svg>

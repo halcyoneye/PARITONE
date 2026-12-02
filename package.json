@@ -1,0 +1,44 @@
+{
+  "name": "paritone",
+  "version": "1.0.0",
+  "description": "PARITONE 照片仿色工作台。分析原图与参考图的色彩关系，生成 LUT 与调整说明。",
+  "author": "halcyoneye",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "desktop/main.mjs",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "postinstall": "node -e \"console.log('PARITONE dependencies ready')\"",
+    "predev": "node -e \"console.log('Starting PARITONE browser harness')\"",
+    "dev": "vite --host 127.0.0.1",
+    "prebuild": "node -e \"console.log('Building PARITONE')\"",
+    "build": "node scripts/build-with-identity.mjs",
+    "check:ps-guide": "node --experimental-strip-types --test scripts/check-ps-guide.test.mjs",
+    "check:regression": "node --experimental-strip-types --test tests/*.test.ts tests/*.test.mjs scripts/check-ps-guide.test.mjs",
+    "format": "prettier --write src desktop scripts index.html package.json tsconfig.json tsconfig.desktop.json vite.config.ts",
+    "preview": "vite preview --host 127.0.0.1",
+    "desktop": "npm run build && node scripts/run-desktop.mjs",
+    "desktop:run": "node scripts/run-desktop.mjs",
+    "desktop:pack": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/pack-desktop.ps1"
+  },
+  "dependencies": {
+    "@kitlangton/rolling-number": "0.4.1",
+    "sharp": "^0.35.4",
+    "three": "^0.183.0"
+  },
+  "devDependencies": {
+    "@electron/asar": "3.4.1",
+    "esbuild": "0.28.2",
+    "@types/three": "^0.183.0",
+    "electron": "^44.4.3",
+    "electron-builder": "^26.15.3",
+    "fake-indexeddb": "^6.2.5",
+    "playwright": "^1.62.1",
+    "prettier": "^3.9.6",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.1"
+  }
+}

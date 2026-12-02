@@ -1,0 +1,434 @@
+{
+  "project": "LibRaw",
+  "version": "0.22.0",
+  "source": "https://www.libraw.org/data/LibRaw-0.22.0.tar.gz",
+  "archiveSha256": "1071e6e8011593c366ffdadc3d3513f57c90202d526e133174945ec1dd53f2a1",
+  "license": "LGPL-2.1 OR CDDL-1.0",
+  "changes": "unmodified library sources; standalone PARITONE wrapper outside vendor",
+  "sourceFiles": [
+    {
+      "path": "Changelog.txt",
+      "sha256": "e6c8db2297603edc5ee28c39cd213ae91a1ac997229a5c8dc7cbcaba064bcbac"
+    },
+    {
+      "path": "COPYRIGHT",
+      "sha256": "574c88f5dd59414cfc896293a63defbc2d525a418ed413d7ab7dcc43cf79c509"
+    },
+    {
+      "path": "internal/dcraw_defs.h",
+      "sha256": "111a87c4dc3c9b8681481aec580d122423547f097ebb949b44f286a7747832f7"
+    },
+    {
+      "path": "internal/dcraw_fileio_defs.h",
+      "sha256": "bdf7f4436979f84f11fabc048c9e037adc31ba4eb5e43b0854cae42566e6cd46"
+    },
+    {
+      "path": "internal/defines.h",
+      "sha256": "252b22f03da4c086580153b4b9a76e3fdc31d61ee9059a2348c281022611f413"
+    },
+    {
+      "path": "internal/dmp_include.h",
+      "sha256": "73d9af47a7e5a7ec1cef6789d3924076abc4f12e88f1d4325e0c829a55479071"
+    },
+    {
+      "path": "internal/libraw_cameraids.h",
+      "sha256": "69b7a108d7abe11b52b07543452631fd5496e4e00db596c82e99f8990f93dd58"
+    },
+    {
+      "path": "internal/libraw_checked_buffer.h",
+      "sha256": "d55f9749f10fefac15102cf7d29477bd61bcbac8df4f241ac6240d2886810d06"
+    },
+    {
+      "path": "internal/libraw_cxx_defs.h",
+      "sha256": "a44523ea082a535c73a84b6f6f4c3cd47fd69018a04863d89c47c6a9f1b20dcb"
+    },
+    {
+      "path": "internal/libraw_internal_funcs.h",
+      "sha256": "67dfcd0422965869a486811c0a2a6eb7c1f1a86c76add506338b6a396761696f"
+    },
+    {
+      "path": "internal/losslessjpeg.h",
+      "sha256": "1b3358c9568d73ff883c84d92ce4f0b517213392abfbf818c12f5d3a35643d36"
+    },
+    {
+      "path": "internal/var_defines.h",
+      "sha256": "7f36890d30d2ba1caccf00f3eb5984303a101539b901ca603c8f3b11a82e5319"
+    },
+    {
+      "path": "internal/x3f_tools.h",
+      "sha256": "dd78c16dd739b1d2fd01650153811d4d503b9d3e0ae3d5e4ba527298e6fb192d"
+    },
+    {
+      "path": "libraw/libraw.h",
+      "sha256": "48b3048304f42266ddb5bb5068f69427c249d574f80d8423387906d44bcae27d"
+    },
+    {
+      "path": "libraw/libraw_alloc.h",
+      "sha256": "63194e1e960239db00ae7674f24530961d5e74bb7883b5e30f52fb2263137325"
+    },
+    {
+      "path": "libraw/libraw_const.h",
+      "sha256": "793e565f566c749105ff14b236c96d6850f55d293f1ff1e009047664d5066c71"
+    },
+    {
+      "path": "libraw/libraw_datastream.h",
+      "sha256": "382a77b9d9f3c595ee4248bbe81f44a0a548c22bf9f2bccfdbc64ce95a3d2dfd"
+    },
+    {
+      "path": "libraw/libraw_internal.h",
+      "sha256": "50a814b8f5d8308d57d31aa616f239215042f3d4befea50c9a8af983f4bf9c27"
+    },
+    {
+      "path": "libraw/libraw_types.h",
+      "sha256": "294f6d0c904d017d4b047fd30890e16dbd4a6b7665911b5aa1b99df7bde0aa20"
+    },
+    {
+      "path": "libraw/libraw_version.h",
+      "sha256": "dfef53ab542d0c128854b26498564f483ae378c29f9dfcb24b9cfbff090868e9"
+    },
+    {
+      "path": "LICENSE.CDDL",
+      "sha256": "0e3098d2d54a12434715f6679ea408d57da5e8d613c385c58ecc6fe5d30cc81f"
+    },
+    {
+      "path": "LICENSE.LGPL",
+      "sha256": "eea173a556abac0370461e57e12aab266894ea6be3874c2be05fd87871f75449"
+    },
+    {
+      "path": "Makefile.msvc",
+      "sha256": "d98c891e54002eb71db90fd7eefe961a661e309539098b7beb373b369aaaf865"
+    },
+    {
+      "path": "src/decoders/canon_600.cpp",
+      "sha256": "ebaac5d26a497092a24c0479b615250a4a74097807bcfd27b2591df147fa172f"
+    },
+    {
+      "path": "src/decoders/crx.cpp",
+      "sha256": "ba5d1dbfb86b3e1fcfb198a1e048c0828ec4167aa7655fd29ed126c5448b1681"
+    },
+    {
+      "path": "src/decoders/decoders_dcraw.cpp",
+      "sha256": "30493ef59b7efbedae6097417e8a65548f3aa813c3d90bcaa12f6d4cc64e7e89"
+    },
+    {
+      "path": "src/decoders/decoders_libraw.cpp",
+      "sha256": "96d9f90c03b073c5a212edc1e6514ab1fd633ab6b36123e9c3405bdd6c0f61f2"
+    },
+    {
+      "path": "src/decoders/decoders_libraw_dcrdefs.cpp",
+      "sha256": "a27330d65d63d208287a3d6445df6e77786c85d56ee9e029267a608aba5364cd"
+    },
+    {
+      "path": "src/decoders/dng.cpp",
+      "sha256": "697a40f0fe11a9a1f3557dbef10bc42c57c8b02accefa6b487e62d17ea87af7c"
+    },
+    {
+      "path": "src/decoders/fp_dng.cpp",
+      "sha256": "901bdd5c3101ccc385030688a55ee037101525915c59072777737c6d232ae33c"
+    },
+    {
+      "path": "src/decoders/fuji_compressed.cpp",
+      "sha256": "9f9178364f878fc61b1ed8d0f372439b8424a0fd76b05fecf03276e0d96b2d48"
+    },
+    {
+      "path": "src/decoders/generic.cpp",
+      "sha256": "54d6528a5c6cf938862fabb506dacf5785a2e6b86404c7908573cb07c15de79e"
+    },
+    {
+      "path": "src/decoders/kodak_decoders.cpp",
+      "sha256": "f819457938a761344d07bf6520248f382013f490aa466fca03474de6d8e4fa3c"
+    },
+    {
+      "path": "src/decoders/load_mfbacks.cpp",
+      "sha256": "a1068e6e49817959e5dfb161952f95a387aa382e12cced6f7e9bb48b2b8ba948"
+    },
+    {
+      "path": "src/decoders/olympus14.cpp",
+      "sha256": "1f1f28cd21fc12cfbe8ca3a298e9f86906782f112901e75042c7af11919c224a"
+    },
+    {
+      "path": "src/decoders/pana8.cpp",
+      "sha256": "d4abe09094ef86bccb852005755788de5b5d56b8d632f6b426534709edc6297f"
+    },
+    {
+      "path": "src/decoders/smal.cpp",
+      "sha256": "da85bad70142dc1f5bb7803f65f7d1c7388037d3cac417980ae4efe4954d523e"
+    },
+    {
+      "path": "src/decoders/sonycc.cpp",
+      "sha256": "e930146099dee4842ed305fb429c8a4a9449a004cb7c2f8fad955f93149f829e"
+    },
+    {
+      "path": "src/decoders/unpack.cpp",
+      "sha256": "b6c95ffbeeaaa45163629cddc82b26cd0cf33f810f36327a25c205e0f5c9485c"
+    },
+    {
+      "path": "src/decoders/unpack_thumb.cpp",
+      "sha256": "42929f9fa44434318e8e5102e034f0c354f2dd892f1699b505f9dceba4095caf"
+    },
+    {
+      "path": "src/decompressors/losslessjpeg.cpp",
+      "sha256": "285ca1fafce8107067814e9b640881d7e5213e255e78310aaa6211bb6a4981ae"
+    },
+    {
+      "path": "src/demosaic/aahd_demosaic.cpp",
+      "sha256": "234ec195d9aea3353792397a9d4563997b552926100069021260bfa473f10f05"
+    },
+    {
+      "path": "src/demosaic/ahd_demosaic.cpp",
+      "sha256": "5445b43a06543f2117cc3a0123e14c7b136cdc7fd92dc64d9af63671a66a6688"
+    },
+    {
+      "path": "src/demosaic/dcb_demosaic.cpp",
+      "sha256": "e02a3626c5794c40221bde1be4bd55ee0cad15c860013319969f0cbec682410f"
+    },
+    {
+      "path": "src/demosaic/dht_demosaic.cpp",
+      "sha256": "6203338d108919868ee8ad4d514712dbc3e438d150b608a7d6859a32a2a7f45c"
+    },
+    {
+      "path": "src/demosaic/misc_demosaic.cpp",
+      "sha256": "206abd4c3a327cab1f00ee0ec490fbca7df223beea974f02c9acb33e09d93e37"
+    },
+    {
+      "path": "src/demosaic/xtrans_demosaic.cpp",
+      "sha256": "5e9be038347f61f4d29c81ab2e2c76854797a51e3ef9d856b0fa2ba441edbea7"
+    },
+    {
+      "path": "src/integration/dngsdk_glue.cpp",
+      "sha256": "e256049072cf45bc43acab3600a56cbb0ddd2e0bc5114e49020b58d6d6b948b5"
+    },
+    {
+      "path": "src/integration/rawspeed_glue.cpp",
+      "sha256": "505264b9905f0f4d9918fe4cf68bb430efb06e8bb154d2d7b6869d82298fcf80"
+    },
+    {
+      "path": "src/libraw_c_api.cpp",
+      "sha256": "2dbd9a0cb955988c136671933d22c7a62b19a7e61c776a51858009ca8002b89f"
+    },
+    {
+      "path": "src/libraw_datastream.cpp",
+      "sha256": "efcfae34acc379f243813e768036a4c65c60d96495d1c824da81fec7b288869a"
+    },
+    {
+      "path": "src/Makefile",
+      "sha256": "b6eb00d29221106d8f7260487fc3ecb873a35e6fadc2735ad8bfb12d1a1d0786"
+    },
+    {
+      "path": "src/metadata/adobepano.cpp",
+      "sha256": "24963d7f98c7fc5fd9dd67e50be651a95e5779a6e92e53ead766bcd1af78b6f0"
+    },
+    {
+      "path": "src/metadata/canon.cpp",
+      "sha256": "c4fb78c71326f190c986f85ceea5c4599db42e0a7d7a7d722b7c9ca393e18713"
+    },
+    {
+      "path": "src/metadata/ciff.cpp",
+      "sha256": "837aa51751e86eac2d9084f6f889eaf38393bd668abced8fc3c0fa9e6beb8faa"
+    },
+    {
+      "path": "src/metadata/cr3_parser.cpp",
+      "sha256": "67b2c5ebb9c6f2971d9b73de8fa20a116fb0b8992fafc6f46256fba01461fa58"
+    },
+    {
+      "path": "src/metadata/epson.cpp",
+      "sha256": "700ef8fbcbee6c2be439a371dd7aac83ffc50ecacbfada4066c5073335899712"
+    },
+    {
+      "path": "src/metadata/exif_gps.cpp",
+      "sha256": "d0f95d81785262d18012048ecfc04cda9c2b0767bc508af07e124c76a628871c"
+    },
+    {
+      "path": "src/metadata/fuji.cpp",
+      "sha256": "6dee97ed726ac2ef5baaaf44bbabaaa2a64b17b82a13fbf117f192569a75eaec"
+    },
+    {
+      "path": "src/metadata/hasselblad_model.cpp",
+      "sha256": "15dc26920365a72176dd888b3b600f0d627f17b5968d1f35912645214a29772d"
+    },
+    {
+      "path": "src/metadata/identify.cpp",
+      "sha256": "8d611c544599d3f40de52e7a0c9027a97fa307b1543a57acfc42733bd726e772"
+    },
+    {
+      "path": "src/metadata/identify_tools.cpp",
+      "sha256": "9620cb6d3a26d756bef1e790d1af0e5b28e8976b0fecb635dd4e15ac7e54f5cc"
+    },
+    {
+      "path": "src/metadata/kodak.cpp",
+      "sha256": "a5167f19bee9be44c6a68bc3b605a0d372835e2e8415128c3fc210763b4bfd8b"
+    },
+    {
+      "path": "src/metadata/leica.cpp",
+      "sha256": "ea325ec9edc0cc0f825299acb41a6f3bbec7e98343bfd18dd30bebfd4d4d9260"
+    },
+    {
+      "path": "src/metadata/makernotes.cpp",
+      "sha256": "a8815454596d5b5404e5924b95a91bfb6ad3463492da9fabb43e97d00138e6e0"
+    },
+    {
+      "path": "src/metadata/mediumformat.cpp",
+      "sha256": "8fb9dcc6f1b7e35a63630d45f500e9a46c444e69b20be4cf06bdcf9eee9f73ca"
+    },
+    {
+      "path": "src/metadata/minolta.cpp",
+      "sha256": "b0e2da67138e7ac841e143f154e090dc47ce539be1f178b116096594508facd8"
+    },
+    {
+      "path": "src/metadata/misc_parsers.cpp",
+      "sha256": "a7bfd414a63b150ec2c99452fdb4a3b8b7d62347649975dd89f519d4bfc11df6"
+    },
+    {
+      "path": "src/metadata/nikon.cpp",
+      "sha256": "7f5b4c7ee5952ad0072aa3123d389ce0dc30ea3a074f8bc0cef0592bfe4d99e2"
+    },
+    {
+      "path": "src/metadata/normalize_model.cpp",
+      "sha256": "1e12886c679c8941eb4f84e447ba89c7c88c31f3b2a05508fd1510939eb3fdfa"
+    },
+    {
+      "path": "src/metadata/olympus.cpp",
+      "sha256": "ae433ad137094ca5d22bb84deedfeeee03f437604b7ab0628a89a5cfc92042a8"
+    },
+    {
+      "path": "src/metadata/p1.cpp",
+      "sha256": "1b7d58e696ab416ab669e5a7a32ecdf5096774c3c1d5b583d5edf5b71b659ea8"
+    },
+    {
+      "path": "src/metadata/pentax.cpp",
+      "sha256": "fa75732771aaa4950694968e075c97b85bbf924e1366a2c150a6ec8b1d0e2d8b"
+    },
+    {
+      "path": "src/metadata/samsung.cpp",
+      "sha256": "0d858a3d60347d1b4bf394af9c714d4dbc2fb5c0a57b5b64de374f4d8efea002"
+    },
+    {
+      "path": "src/metadata/sony.cpp",
+      "sha256": "a5340838ef11b4c0bb5da4eedb031fdcc7782e88df478fba5cfb9c0bc69afdc0"
+    },
+    {
+      "path": "src/metadata/tiff.cpp",
+      "sha256": "a848c09ecbc7178bebdcca42638095c1afbcbd340b2189f54a2c51586dc984ef"
+    },
+    {
+      "path": "src/postprocessing/aspect_ratio.cpp",
+      "sha256": "5a6e0e52ecb187d56e6e83ac62bd08112e3b6da24d023c1e1ce293519cd7b49d"
+    },
+    {
+      "path": "src/postprocessing/dcraw_process.cpp",
+      "sha256": "2be911c0e2dbe85514d350e02dd62bebe1ca343ca0185fc77fefec0335eae6da"
+    },
+    {
+      "path": "src/postprocessing/mem_image.cpp",
+      "sha256": "0bbf23cda1101c11a4cc9cc5da31230fa7d0f8c6f00ac196489386fd66c0b54c"
+    },
+    {
+      "path": "src/postprocessing/postprocessing_aux.cpp",
+      "sha256": "d614292a81c62d837303003397bbe5e07a21179eba93b7141f459e11a69c8c0c"
+    },
+    {
+      "path": "src/postprocessing/postprocessing_ph.cpp",
+      "sha256": "bf52e61efd827fa243b36f9ec39787c07882ee6afe677ab3b0f3476a6cb36219"
+    },
+    {
+      "path": "src/postprocessing/postprocessing_utils.cpp",
+      "sha256": "e8f9e4eba7c473eb19ab271bd149e6110fef0eb55a601e9a2db6466a20675ebf"
+    },
+    {
+      "path": "src/postprocessing/postprocessing_utils_dcrdefs.cpp",
+      "sha256": "335761c5d3ce3c6150e09e7114dd9669323112c792651a7d70b34586bf4876ea"
+    },
+    {
+      "path": "src/preprocessing/ext_preprocess.cpp",
+      "sha256": "ddfab7befb223d84a4fa5cd853ad5920743c39c907c9cb25393ca22167aa6c16"
+    },
+    {
+      "path": "src/preprocessing/preprocessing_ph.cpp",
+      "sha256": "fd5935603f3cc68bb7ca72162f95dac3c899f9be6bc95eddc766816903199d24"
+    },
+    {
+      "path": "src/preprocessing/raw2image.cpp",
+      "sha256": "2b88eb7724e2320ee50bfc4898663e540d5057727c36aae92d5b5ed2b560e64b"
+    },
+    {
+      "path": "src/preprocessing/subtract_black.cpp",
+      "sha256": "dfb40396a6654fd45adee4410ae4b75def7278b5b3187413bb8c6f7079a82239"
+    },
+    {
+      "path": "src/tables/cameralist.cpp",
+      "sha256": "31c439e945821db15a3b90c1ab1341e679b91991dba92c0c252764dc76f5d919"
+    },
+    {
+      "path": "src/tables/colorconst.cpp",
+      "sha256": "cad6b9a6661400e70de73fe0c0f9eae501ed58d98c8ecad7afae54275798609b"
+    },
+    {
+      "path": "src/tables/colordata.cpp",
+      "sha256": "621d6a7e1a1904095d27087cf10ac7e935c6a984ec336816b79c273a8eaca768"
+    },
+    {
+      "path": "src/tables/wblists.cpp",
+      "sha256": "172d53844b49df0875f84c1283a285c05414341a8528e8d49966a0c81addc0f6"
+    },
+    {
+      "path": "src/utils/curves.cpp",
+      "sha256": "298a82b1d71c84ba1f1d061f888be6ca7c162a43985483232152b5e152ab47e2"
+    },
+    {
+      "path": "src/utils/decoder_info.cpp",
+      "sha256": "1c81efc0587dbf253f9ee4c43ba840c11c0872e165f3be7eb6680c8d40912148"
+    },
+    {
+      "path": "src/utils/init_close_utils.cpp",
+      "sha256": "f245e420f1c901c547428507f9c4517d787e1f5fbce489bc0a9d46949f433af9"
+    },
+    {
+      "path": "src/utils/open.cpp",
+      "sha256": "cbc69286856d9fe7dfe833d35e143f76ba26a0ca9121352e141bf68364bcfeca"
+    },
+    {
+      "path": "src/utils/phaseone_processing.cpp",
+      "sha256": "df0623853155461b19a3259828a00cd2f1b53cd593306827efa7889b606e2729"
+    },
+    {
+      "path": "src/utils/read_utils.cpp",
+      "sha256": "87c84078a9592b3774bb89740044fd2578e76c1c61a44c801722105743c0a86d"
+    },
+    {
+      "path": "src/utils/thumb_utils.cpp",
+      "sha256": "782a8fe24bae94f0c064e71b4b696071c520bb730fd51414087635fa8e8ee4bd"
+    },
+    {
+      "path": "src/utils/utils_dcraw.cpp",
+      "sha256": "61d3fda9d20a8263bbb5b9b09a41c0c37d2729763cf4b1742fa63a784651ce73"
+    },
+    {
+      "path": "src/utils/utils_libraw.cpp",
+      "sha256": "a3d6fbce952d0c61b262252544d238cf8e6304fbe2b7b6fd5998bc7fc7b37b32"
+    },
+    {
+      "path": "src/write/apply_profile.cpp",
+      "sha256": "b4052e42ea8444fde9ec99eb6a21576521354cff25f1220003836495fa314c76"
+    },
+    {
+      "path": "src/write/file_write.cpp",
+      "sha256": "edb26d8993afa4c79c726c694abc60e6b3e11289adc66def0b9de332522e0ea3"
+    },
+    {
+      "path": "src/write/tiff_writer.cpp",
+      "sha256": "830a24b827e7913f522f43b34162164fa30c392d1450ea17b985aefcba181f4c"
+    },
+    {
+      "path": "src/write/write_ph.cpp",
+      "sha256": "e4f8d4cd75379a3af3827d2794a03773afffa27a7356bbe0cdb841e753cb10dc"
+    },
+    {
+      "path": "src/x3f/x3f_parse_process.cpp",
+      "sha256": "2d60bf8de89818b9b1406d7524ee090d71c1a6ffd7343939e984b95fe0baff97"
+    },
+    {
+      "path": "src/x3f/x3f_utils_patched.cpp",
+      "sha256": "00c21cd2708b8170a7b5e04a81c0b0039362202f50cc96073cd26e0715c9536d"
+    }
+  ]
+}

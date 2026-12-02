@@ -1,0 +1,70 @@
+.raw-editor .raw-preview {
+  display: block;
+  width: 100%;
+  max-height: 36vh;
+  object-fit: contain;
+  background: var(--surface);
+  border-radius: 12px;
+}
+.raw-editor fieldset {
+  border: 0;
+  padding: 0;
+  margin: 20px 0;
+  min-width: 0;
+}
+.raw-editor legend {
+  margin-bottom: 12px;
+}
+.raw-editor .raw-field {
+  display: grid;
+  grid-template-columns: 6.5em minmax(70px, 1fr) 5em;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0;
+}
+.raw-editor input[type="number"] {
+  width: 100%;
+  min-width: 0;
+}
+.raw-editor .raw-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.raw-editor pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 761px) and (min-height: 420px) {
+  dialog.recipe-dialog.raw-editor {
+    width: min(1000px, calc(100vw - 32px));
+    height: min(680px, calc(100dvh - 32px));
+  }
+  .raw-editor > .dialog-content {
+    display: grid;
+    flex: 1;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .raw-editor :is(.raw-preview-panel, .raw-controls) {
+    min-width: 0;
+    max-height: 100%;
+    overflow-y: auto;
+  }
+  .raw-editor .raw-preview { max-height: min(58dvh, 390px); }
+  .raw-editor .raw-controls { padding-inline: 3px 9px; }
+  .raw-editor .raw-controls > p:first-child { margin-block-start: 0; }
+}
+@media (max-width: 560px) {
+  .raw-editor .raw-field {
+    grid-template-columns: 1fr 5em;
+  }
+  .raw-editor .raw-field span {
+    grid-column: 1/-1;
+  }
+}

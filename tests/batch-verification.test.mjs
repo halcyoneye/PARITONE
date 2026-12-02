@@ -1,0 +1,56 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { mkdtemp, mkdir, readFile, rename, writeFile, unlink } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { batchVerification, verifyBatchOutput } from '../desktop/batch-verification.mjs';
+import { digest } from '../desktop/task-ledger.mjs';
+
+test('read-only history verification distinguishes all output group states', async () => {
+  const dir=await mkdtemp(join(tmpdir(),'paritone-history-'));
+  const folder=join(dir,'output'); await mkdir(folder);
+  const task={state:'completed',mode:'refit',taskVersion:2,recipeHash:digest('recipe'),items:[]};
+  const item={state:'success',id:'row',output:join(folder,'result.png'),receipt:join(dir,'receipt.json'),fingerprint:{hash:digest('input')}};
+  task.items.push(item);
+  const fixture=['photo','cube','data'];
+  const receipt={inputHash:item.fingerprint.hash,context:task.recipeHash,hashes:fixture.map(digest)};
+  await writeFile(item.receipt,JSON.stringify(receipt));
+  const paths=['','.cube','.json'].map(s=>item.output+s);
+  assert.equal(await verifyBatchOutput(task,item),'missing');
+  await writeFile(paths[0],fixture[0]);
+  assert.equal(await verifyBatchOutput(task,item),'incomplete');
+  await writeFile(paths[1],'edited cube'); await writeFile(paths[2],fixture[2]);
+  assert.equal(await verifyBatchOutput(task,item),'changed');
+  assert.equal(await readFile(paths[1],'utf8'),'edited cube');
+  await writeFile(paths[1],fixture[1]);
+  assert.equal(await verifyBatchOutput(task,item),'verified');
+  const service=batchVerification();
+  assert.equal(service.latest(task),undefined);
+  const first=service.verify(task);
+  assert.strictEqual(service.verify(task),first);
+  service.invalidate(task);
+  assert.equal(await first,null);
+  const checked=await service.verify(task);
+  assert.deepEqual(checked.items,[{id:'row',status:'verified'}]);
+  assert.equal(service.latest(task),checked);
+  await rename(folder,folder+'-offline');
+  assert.equal(await verifyBatchOutput(task,item),'offline');
+  await rename(folder+'-offline',folder);
+  assert.equal(await verifyBatchOutput(task,item),'verified');
+  await writeFile(item.receipt,JSON.stringify({...receipt,context:digest('different recipe')}));
+  assert.equal(await verifyBatchOutput(task,item),'unverifiable');
+  await unlink(item.receipt);
+  assert.equal(await verifyBatchOutput(task,item),'unverifiable');
+  assert.equal(item.state,'success');
+});
+
+test('legacy fixed-LUT receipts remain readable, but mismatched inputs are not trusted', async () => {
+  const dir=await mkdtemp(join(tmpdir(),'paritone-history-v1-'));
+  const output=join(dir,'photo.png'), receipt=join(dir,'receipt.json');
+  await writeFile(output,'photo');
+  await writeFile(receipt,JSON.stringify({inputHash:digest('input'),outputHash:digest('photo')}));
+  const item={output,receipt,fingerprint:{hash:digest('input')}};
+  assert.equal(await verifyBatchOutput({mode:'fixed'},item),'verified');
+  item.fingerprint.hash=digest('different input');
+  assert.equal(await verifyBatchOutput({mode:'fixed'},item),'unverifiable');
+});
